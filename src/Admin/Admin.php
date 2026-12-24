@@ -7,8 +7,11 @@
 
 namespace PressGuard\Admin;
 
+use PressGuard\Core\Scanner\Scanner;
+use PressGuard\Core\Update\Updater;
 use PressGuard\Module;
 use PressGuard\Plugin;
+use PressGuard\Support\Db;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -139,12 +142,13 @@ final class Admin implements Module {
 
 		$config   = $this->plugin->config();
 		$firewall = $config->get( 'firewall.mode', 'learning' );
+		$enabled  = $config->is_enabled( 'firewall' );
 
 		$cards = array(
 			array(
 				'label' => __( 'Firewall', 'pressguard' ),
-				'value' => $this->firewall_mode_label( $firewall ),
-				'state' => 'enabled' === $firewall ? 'ok' : 'warn',
+				'value' => $enabled ? $this->firewall_mode_label( $firewall ) : __( 'Off', 'pressguard' ),
+				'state' => $enabled && 'enabled' === $firewall ? 'ok' : 'warn',
 			),
 			array(
 				'label' => __( 'Login protection', 'pressguard' ),
@@ -178,6 +182,17 @@ final class Admin implements Module {
 				<?php endforeach; ?>
 			</div>
 
+			<?php $this->render_security_summary(); ?>
+
+			<?php if ( current_user_can( 'update_plugins' ) && $this->plugin->module( 'updater' ) instanceof Updater ) : ?>
+				<h2><?php esc_html_e( 'Plugin updates', 'pressguard' ); ?></h2>
+				<p>
+					<?php /* translators: %s: installed plugin version. */ ?>
+					<?php printf( esc_html__( 'Installed version: %s', 'pressguard' ), esc_html( PRESSGUARD_VERSION ) ); ?>
+					<a class="button" href="<?php echo esc_url( Updater::check_url() ); ?>"><?php esc_html_e( 'Check for updates', 'pressguard' ); ?></a>
+				</p>
+			<?php endif; ?>
+
 			<div class="pressguard-coffee notice notice-info is-dismissible">
 				<p>
 					<?php esc_html_e( 'If PressGuard saves you time:', 'pressguard' ); ?>
@@ -187,6 +202,58 @@ final class Admin implements Module {
 				</p>
 			</div>
 		</div>
+		<?php
+	}
+
+	/** Render the activity totals and the latest scanner state. */
+	private function render_security_summary() {
+		$counts  = Db::dashboard_event_counts();
+		$labels  = array(
+			'blocked'       => __( 'Firewall blocks', 'pressguard' ),
+			'failed_logins' => __( 'Failed login events', 'pressguard' ),
+			'warnings'      => __( 'Security warnings and errors', 'pressguard' ),
+		);
+		$scanner = $this->plugin->module( 'scanner' );
+		?>
+		<h2><?php esc_html_e( 'Security activity in the last 24 hours', 'pressguard' ); ?></h2>
+		<?php if ( null === $counts ) : ?>
+			<p><?php esc_html_e( 'Activity statistics are unavailable.', 'pressguard' ); ?></p>
+		<?php else : ?>
+			<div class="pressguard-cards">
+				<?php foreach ( $labels as $key => $label ) : ?>
+					<div class="pressguard-card">
+						<span class="pressguard-card__label"><?php echo esc_html( $label ); ?></span>
+						<span class="pressguard-card__value"><?php echo esc_html( number_format_i18n( (int) $counts[ $key ] ) ); ?></span>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+		<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '-activity' ) ); ?>"><?php esc_html_e( 'View activity log', 'pressguard' ); ?></a></p>
+		<?php if ( $scanner instanceof Scanner ) : ?>
+			<?php
+			$state   = $scanner->get_state();
+			$updated = (int) ( $state['updated'] ?? 0 );
+			$states  = array(
+				'running' => __( 'Scanning…', 'pressguard' ),
+				'done'    => __( 'Scan complete.', 'pressguard' ),
+				'error'   => __( 'The scan stopped with an error.', 'pressguard' ),
+			);
+			?>
+			<h2><?php esc_html_e( 'Latest scan', 'pressguard' ); ?></h2>
+			<p>
+				<?php echo esc_html( $states[ $state['status'] ?? '' ] ?? __( 'No scan has been run yet.', 'pressguard' ) ); ?>
+				<?php if ( $updated ) : ?>
+					&middot; <?php echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $updated ) ); ?>
+				<?php endif; ?>
+			</p>
+			<?php if ( isset( $state['scanned'], $state['findings_count'] ) ) : ?>
+				<p>
+					<?php /* translators: 1: formatted number of files scanned, 2: formatted number of findings. */ ?>
+					<?php printf( esc_html__( 'Files scanned: %1$s · Findings: %2$s', 'pressguard' ), esc_html( number_format_i18n( (int) $state['scanned'] ) ), esc_html( number_format_i18n( (int) $state['findings_count'] ) ) ); ?>
+				</p>
+			<?php endif; ?>
+			<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Scanner::ADMIN_SLUG ) ); ?>"><?php esc_html_e( 'Open scanner', 'pressguard' ); ?></a></p>
+		<?php endif; ?>
 		<?php
 	}
 

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PressGuard 1.1.0\n"
+"Project-Id-Version: PressGuard 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/work\n"
 "Last-Translator: PressGuard contributors\n"
 "Language-Team: Arabic\n"
@@ -16,9 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: pressguard.php
-#: src/Admin/Admin.php:76
-#: src/Admin/Admin.php:77
-#: src/Admin/Admin.php:167
+#: src/Admin/Admin.php:79
+#: src/Admin/Admin.php:80
+#: src/Admin/Admin.php:171
 msgid "PressGuard"
 msgstr ""
 
@@ -43,81 +43,153 @@ msgid "https://bobclub.ir"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: required WordPress version
-#: pressguard.php:60
+#: pressguard.php:61
 #, php-format
 msgid "PressGuard requires PHP %1$s+ and WordPress %2$s+. The plugin is inactive until the environment is updated."
 msgstr ""
 
-#: src/Admin/Admin.php:87
-#: src/Admin/Admin.php:88
-#: src/Admin/Admin.php:266
+#: src/Admin/Admin.php:90
+#: src/Admin/Admin.php:91
+#: src/Admin/Admin.php:333
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
-#: src/Admin/Admin.php:96
-#: src/Admin/Admin.php:97
-#: src/Admin/Admin.php:205
+#: src/Admin/Admin.php:99
+#: src/Admin/Admin.php:100
+#: src/Admin/Admin.php:272
 msgid "Activity Log"
 msgstr "سجل النشاط"
 
-#: src/Admin/Admin.php:145
+#: src/Admin/Admin.php:149
 #: src/Admin/Settings.php:94
 msgid "Firewall"
 msgstr "جدار الحماية"
 
 #: src/Admin/Admin.php:150
+#: src/Admin/Admin.php:155
+#: src/Admin/Admin.php:160
+msgid "Off"
+msgstr "إيقاف"
+
+#: src/Admin/Admin.php:154
 msgid "Login protection"
 msgstr "حماية تسجيل الدخول"
 
-#: src/Admin/Admin.php:151
-#: src/Admin/Admin.php:156
+#: src/Admin/Admin.php:155
+#: src/Admin/Admin.php:160
 #: src/Core/Alerts/Alerts.php:218
 msgid "On"
 msgstr "تشغيل"
 
-#: src/Admin/Admin.php:151
-#: src/Admin/Admin.php:156
-msgid "Off"
-msgstr "إيقاف"
-
-#: src/Admin/Admin.php:155
+#: src/Admin/Admin.php:159
 #: src/Admin/Settings.php:277
 msgid "Hardening"
 msgstr "التحصين"
 
-#: src/Admin/Admin.php:160
+#: src/Admin/Admin.php:164
 msgid "Extended WAF"
 msgstr ""
 
-#: src/Admin/Admin.php:161
+#: src/Admin/Admin.php:165
 msgid "Active (pre-WordPress)"
 msgstr ""
 
-#: src/Admin/Admin.php:161
+#: src/Admin/Admin.php:165
 msgid "Not installed"
 msgstr ""
 
-#: src/Admin/Admin.php:169
+#: src/Admin/Admin.php:173
 msgid "Complete, free WordPress security. More modules arrive as you enable them."
 msgstr ""
 
-#: src/Admin/Admin.php:183
+#: src/Admin/Admin.php:188
+msgid "Plugin updates"
+msgstr ""
+
+#. translators: %s: installed plugin version.
+#: src/Admin/Admin.php:191
+#, php-format
+msgid "Installed version: %s"
+msgstr ""
+
+#: src/Admin/Admin.php:192
+#: src/Core/Update/Updater.php:196
+msgid "Check for updates"
+msgstr ""
+
+#: src/Admin/Admin.php:198
 msgid "If PressGuard saves you time:"
 msgstr ""
 
-#: src/Admin/Admin.php:185
+#: src/Admin/Admin.php:200
 msgid "buy me a coffee"
 msgstr ""
 
-#: src/Admin/Admin.php:207
+#: src/Admin/Admin.php:212
+msgid "Firewall blocks"
+msgstr ""
+
+#: src/Admin/Admin.php:213
+msgid "Failed login events"
+msgstr ""
+
+#: src/Admin/Admin.php:214
+msgid "Security warnings and errors"
+msgstr ""
+
+#: src/Admin/Admin.php:218
+msgid "Security activity in the last 24 hours"
+msgstr ""
+
+#: src/Admin/Admin.php:220
+msgid "Activity statistics are unavailable."
+msgstr ""
+
+#: src/Admin/Admin.php:231
+msgid "View activity log"
+msgstr ""
+
+#: src/Admin/Admin.php:237
+#: src/Core/Scanner/Scanner.php:195
+msgid "Scanning…"
+msgstr ""
+
+#: src/Admin/Admin.php:238
+#: src/Core/Scanner/Scanner.php:196
+msgid "Scan complete."
+msgstr ""
+
+#: src/Admin/Admin.php:239
+msgid "The scan stopped with an error."
+msgstr ""
+
+#: src/Admin/Admin.php:242
+msgid "Latest scan"
+msgstr ""
+
+#: src/Admin/Admin.php:244
+msgid "No scan has been run yet."
+msgstr ""
+
+#. translators: 1: formatted number of files scanned, 2: formatted number of findings.
+#: src/Admin/Admin.php:252
+#, php-format
+msgid "Files scanned: %1$s · Findings: %2$s"
+msgstr ""
+
+#: src/Admin/Admin.php:255
+msgid "Open scanner"
+msgstr ""
+
+#: src/Admin/Admin.php:274
 msgid "Security events and user activity. Older rows are purged automatically to keep the database lean."
 msgstr ""
 
-#: src/Admin/Admin.php:212
+#: src/Admin/Admin.php:279
 msgid "Search"
 msgstr ""
 
-#: src/Admin/Admin.php:229
+#: src/Admin/Admin.php:296
 #: src/Admin/Expert.php:195
 #: src/Admin/Settings.php:465
 #: src/Core/Compat/Compatibility.php:274
@@ -125,16 +197,16 @@ msgstr ""
 msgid "Enabled"
 msgstr "مُفعّل"
 
-#: src/Admin/Admin.php:231
+#: src/Admin/Admin.php:298
 #: src/Admin/Settings.php:56
 msgid "Detection only"
 msgstr "الكشف فقط"
 
-#: src/Admin/Admin.php:233
+#: src/Admin/Admin.php:300
 msgid "Learning"
 msgstr ""
 
-#: src/Admin/Admin.php:250
+#: src/Admin/Admin.php:317
 msgid "Buy me a coffee"
 msgstr ""
 
@@ -234,6 +306,7 @@ msgstr "متقدم"
 #: src/Core/Permissions/Permissions.php:143
 #: src/Core/Scanner/Scanner.php:121
 #: src/Core/Ssl/Ssl.php:167
+#: src/Core/Update/Updater.php:213
 msgid "Not allowed."
 msgstr "غير مسموح."
 
@@ -1231,14 +1304,6 @@ msgstr ""
 msgid "Scan"
 msgstr "الفحص"
 
-#: src/Core/Scanner/Scanner.php:195
-msgid "Scanning…"
-msgstr ""
-
-#: src/Core/Scanner/Scanner.php:196
-msgid "Scan complete."
-msgstr ""
-
 #. translators: 1: number of scanned files, 2: total number of files.
 #: src/Core/Scanner/Scanner.php:198
 #, php-format
@@ -1662,4 +1727,20 @@ msgstr "حركة المرور المباشرة"
 #: src/Core/Traffic/LiveTraffic.php:120
 #, php-format
 msgid "Request logging is off. Enable it under <a href=\"%s\">Settings → General</a> to record traffic here."
+msgstr ""
+
+#: src/Core/Update/Updater.php:237
+msgid "PressGuard: A GitHub update is available in the plugin list."
+msgstr ""
+
+#: src/Core/Update/Updater.php:238
+msgid "PressGuard is up to date."
+msgstr ""
+
+#: src/Core/Update/Updater.php:239
+msgid "PressGuard could not retrieve an update package from GitHub. Try again later."
+msgstr ""
+
+#: src/Core/Update/Updater.php:305
+msgid "The PressGuard update could not be placed in the installed plugin directory."
 msgstr ""

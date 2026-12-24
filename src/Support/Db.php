@@ -31,6 +31,31 @@ final class Db {
 	}
 
 	/**
+	 * Summarize recorded security events during the last 24 hours.
+	 *
+	 * @return array|null Counts, or null if the log could not be read.
+	 */
+	public static function dashboard_event_counts() {
+		global $wpdb;
+		$events = self::events_table();
+		$since  = wp_date( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Internal table name, dashboard-only aggregate.
+		$counts = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(CASE WHEN module = 'firewall' AND type = 'blocked' THEN 1 END) AS blocked,
+				COUNT(CASE WHEN module = 'login' AND type IN ('login_failed', 'lockout', 'blocked_attempt') THEN 1 END) AS failed_logins,
+				COUNT(CASE WHEN module <> 'traffic' AND severity >= %d THEN 1 END) AS warnings
+				FROM {$events} WHERE created_at >= %s",
+				Logger::SEVERITY_WARNING,
+				$since
+			),
+			ARRAY_A
+		);
+		// phpcs:enable
+		return is_array( $counts ) ? $counts : null;
+	}
+
+	/**
 	 * Create or upgrade tables via dbDelta. Safe to call repeatedly.
 	 */
 	public static function migrate() {

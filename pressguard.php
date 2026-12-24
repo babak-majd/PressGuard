@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       PressGuard
  * Plugin URI:        https://github.com/babak-majd/PressGuard
+ * Update URI:        https://github.com/babak-majd/PressGuard
  * Description:       Complete, free WordPress security — firewall, login protection, hardening, malware & security scanning, roles & activity, SSL and more. Nothing less than the big paid plugins, fully free.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Babak Majd
@@ -23,7 +24,7 @@ if ( defined( 'PRESSGUARD_VERSION' ) ) {
 	return;
 }
 
-define( 'PRESSGUARD_VERSION', '1.1.0' );
+define( 'PRESSGUARD_VERSION', '1.2.0' );
 define( 'PRESSGUARD_FILE', __FILE__ );
 define( 'PRESSGUARD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRESSGUARD_URL', plugin_dir_url( __FILE__ ) );

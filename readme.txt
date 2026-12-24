@@ -4,7 +4,7 @@ Tags: security, firewall, waf, two-factor, malware-scanner
 Requires at least: 5.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,11 @@ The firewall defaults to "learning" mode, which only logs. Review the Activity L
 No mandatory cloud. Optional lookups (breached-password, core checksums, geolocation) are explicitly opt-in or use privacy-preserving techniques.
 
 == Changelog ==
+
+= 1.2.0 =
+* Updates: integrate GitHub releases with the WordPress Update URI and add a manual check with status messages to the Plugins screen and PressGuard dashboard.
+* Dashboard: show recorded firewall blocks, failed login events, and security warnings from the last 24 hours, plus the latest scan status and totals.
+* Add Persian translations for the new dashboard and update messages.
 
 = 1.1.0 =
 * Two-factor authentication: show one-time recovery codes in the user's own profile and allow regeneration.
