@@ -52,7 +52,7 @@ final class CloudflareDns {
 			}
 			array_shift( $parts );
 		}
-		throw new \RuntimeException( 'Cloudflare zone not found for ' . $domain );
+		throw new \RuntimeException( sprintf( /* translators: %s: domain. */ __( 'Cloudflare zone not found for %s', 'pressguard' ), $domain ) );
 	}
 
 	/**
@@ -74,7 +74,7 @@ final class CloudflareDns {
 			)
 		);
 		if ( empty( $res['success'] ) ) {
-			throw new \RuntimeException( 'Cloudflare TXT create failed.' );
+			throw new \RuntimeException( __( 'Cloudflare TXT create failed.', 'pressguard' ) );
 		}
 		return array(
 			'zone'   => $zone,
@@ -136,7 +136,7 @@ final class CloudflareDns {
 
 		$res = wp_remote_request( self::API . $path, $args );
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( 'Cloudflare API error: ' . $res->get_error_message() );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'Cloudflare API error: %s', 'pressguard' ), $res->get_error_message() ) );
 		}
 		return json_decode( wp_remote_retrieve_body( $res ), true );
 	}

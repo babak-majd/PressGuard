@@ -48,13 +48,16 @@
 			post( 'pressguard_scan_step' ).then( function ( res ) {
 				var state = res && res.data ? res.data : null;
 				render( state );
-				if ( state && state.status === 'running' ) {
+				if ( state && ( state.busy || state.status === 'running' ) ) {
 					setTimeout( tick, 600 );
 				} else {
 					polling = false;
 					if ( startBtn ) { startBtn.disabled = false; }
+					if ( state && state.status === 'lock_error' && statusEl ) {
+						statusEl.textContent = cfg.i18n.lockError;
+					}
 					// Reload once to show the finished report table.
-					if ( state && state.status === 'done' ) {
+					if ( state && ( state.status === 'done' || state.status === 'error' ) ) {
 						window.location.reload();
 					}
 				}
@@ -71,7 +74,13 @@
 			startBtn.disabled = true;
 			if ( summaryEl ) { summaryEl.textContent = ''; }
 			post( 'pressguard_scan_start' ).then( function ( res ) {
-				render( res && res.data ? res.data : null );
+				var state = res && res.data ? res.data : null;
+				render( state );
+				if ( state && state.status === 'lock_error' ) {
+					if ( statusEl ) { statusEl.textContent = cfg.i18n.lockError; }
+					startBtn.disabled = false;
+					return;
+				}
 				loop();
 			} ).catch( function () { startBtn.disabled = false; } );
 		} );

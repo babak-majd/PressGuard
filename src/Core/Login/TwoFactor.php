@@ -230,16 +230,20 @@ final class TwoFactor {
 	 * @return bool
 	 */
 	private function consume_backup_code( $user_id, $code ) {
-		$codes = get_user_meta( $user_id, self::META_BACKUP, true );
-		if ( ! is_array( $codes ) || empty( $codes ) ) {
+		$stored = get_user_meta( $user_id, self::META_BACKUP, true );
+		if ( ! is_array( $stored ) || empty( $stored ) ) {
 			return false;
 		}
 
+		$codes      = $stored['hashes'] ?? $stored;
 		$normalized = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', $code ) );
 		foreach ( $codes as $i => $hash ) {
 			if ( wp_check_password( $normalized, $hash ) ) {
 				unset( $codes[ $i ] );
-				update_user_meta( $user_id, self::META_BACKUP, array_values( $codes ) );
+				$remaining = array( 'hashes' => array_values( $codes ) );
+				if ( ! update_user_meta( $user_id, self::META_BACKUP, $remaining, $stored ) ) {
+					return false;
+				}
 				$this->plugin->logger()->log(
 					'login',
 					'2fa_backup_used',
@@ -284,7 +288,7 @@ final class TwoFactor {
 			<label for="pressguard_2fa"><?php esc_html_e( 'Two-factor code', 'pressguard' ); ?></label>
 			<input type="text" name="<?php echo esc_attr( self::FIELD ); ?>" id="pressguard_2fa"
 				class="input" value="" size="20" autocomplete="one-time-code"
-				inputmode="numeric" pattern="[0-9A-Za-z]*" autofocus="autofocus" />
+				pattern="[0-9A-Za-z]*" autofocus="autofocus" />
 		</p>
 		<?php
 	}
@@ -294,7 +298,7 @@ final class TwoFactor {
 	 *
 	 * @param int $user_id User id.
 	 * @param int $count   How many codes.
-	 * @return string[] Plaintext codes (shown once).
+	 * @return bool Whether the codes were saved.
 	 */
 	private function issue_backup_codes( $user_id, $count = 10 ) {
 		$plain  = array();
@@ -304,8 +308,19 @@ final class TwoFactor {
 			$plain[]  = $code;
 			$hashed[] = wp_hash_password( $code );
 		}
-		update_user_meta( $user_id, self::META_BACKUP, $hashed );
-		return $plain;
+		$display = Crypto::encrypt( wp_json_encode( $plain ) );
+		if ( '' === $display ) {
+			return false;
+		}
+		return (bool) update_user_meta(
+			$user_id,
+			self::META_BACKUP,
+			array(
+				'hashes'  => $hashed,
+				'display' => $display,
+				'expires' => time() + 5 * MINUTE_IN_SECONDS,
+			)
+		);
 	}
 
 	/**
@@ -318,7 +333,15 @@ final class TwoFactor {
 			return;
 		}
 
-		$enabled = self::is_enabled_for( $user->ID );
+		$enabled        = self::is_enabled_for( $user->ID );
+		$is_own_profile = get_current_user_id() === $user->ID;
+		$backup_codes   = array();
+		if ( $enabled && $is_own_profile ) {
+			$stored = get_user_meta( $user->ID, self::META_BACKUP, true );
+			if ( ! empty( $stored['display'] ) && update_user_meta( $user->ID, self::META_BACKUP, array( 'hashes' => $stored['hashes'] ), $stored ) && $stored['expires'] >= time() ) {
+				$backup_codes = (array) json_decode( Crypto::decrypt( $stored['display'] ), true );
+			}
+		}
 
 		// Ensure a pending secret exists to display when not yet enabled.
 		$pending = Crypto::decrypt( (string) get_user_meta( $user->ID, self::META_PENDING, true ) );
@@ -332,13 +355,23 @@ final class TwoFactor {
 
 		wp_nonce_field( 'pressguard_2fa_profile', 'pressguard_2fa_nonce' );
 		?>
-		<h2><?php esc_html_e( 'PressGuard — Two-Factor Authentication', 'pressguard' ); ?></h2>
+		<h2 id="pressguard-2fa"><?php esc_html_e( 'PressGuard — Two-Factor Authentication', 'pressguard' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th><?php esc_html_e( 'Status', 'pressguard' ); ?></th>
 				<td>
 					<?php if ( $enabled ) : ?>
 						<p><strong style="color:#00a32a;"><?php esc_html_e( 'Enabled', 'pressguard' ); ?></strong></p>
+						<?php if ( $is_own_profile ) : ?>
+							<?php if ( $backup_codes ) : ?>
+								<p><strong><?php esc_html_e( 'Save these one-time backup codes somewhere safe. They are shown only once.', 'pressguard' ); ?></strong></p>
+								<pre dir="ltr"><?php echo esc_html( implode( "\n", $backup_codes ) ); ?></pre>
+							<?php endif; ?>
+							<p><label>
+								<input type="checkbox" name="pressguard_2fa_regenerate" value="1" />
+								<?php esc_html_e( 'Generate new backup codes on save (invalidates all previous codes).', 'pressguard' ); ?>
+							</label></p>
+						<?php endif; ?>
 						<label>
 							<input type="checkbox" name="pressguard_2fa_disable" value="1" />
 							<?php esc_html_e( 'Disable two-factor authentication', 'pressguard' ); ?>
@@ -390,6 +423,10 @@ final class TwoFactor {
 			delete_user_meta( $user_id, self::META_BACKUP );
 			return;
 		}
+		if ( ! empty( $_POST['pressguard_2fa_regenerate'] ) && get_current_user_id() === $user_id && self::is_enabled_for( $user_id ) ) {
+			$this->save_backup_codes( $user_id );
+			return;
+		}
 
 		// Enable path: confirm a code against the pending secret first.
 		if ( ! empty( $_POST['pressguard_2fa_enable'] ) ) {
@@ -416,7 +453,9 @@ final class TwoFactor {
 			update_user_meta( $user_id, self::META_ENABLED, 1 );
 			delete_user_meta( $user_id, self::META_PENDING );
 
-			$this->issue_backup_codes( $user_id );
+			if ( get_current_user_id() === $user_id ) {
+				$this->save_backup_codes( $user_id );
+			}
 
 			$this->plugin->logger()->log(
 				'login',
@@ -427,5 +466,22 @@ final class TwoFactor {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Generate codes and surface a profile error if storage fails.
+	 *
+	 * @param int $user_id User ID.
+	 */
+	private function save_backup_codes( $user_id ) {
+		if ( $this->issue_backup_codes( $user_id ) ) {
+			return;
+		}
+		add_action(
+			'user_profile_update_errors',
+			static function ( $errors ) {
+				$errors->add( 'pressguard_backup_codes', __( 'Backup codes could not be saved. Try generating them again from your profile.', 'pressguard' ) );
+			}
+		);
 	}
 }

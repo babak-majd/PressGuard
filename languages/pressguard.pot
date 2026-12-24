@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PressGuard 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pressguard\n"
+"Project-Id-Version: PressGuard 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/work\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T16:55:36+00:00\n"
+"POT-Creation-Date: 2026-12-24T10:51:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pressguard\n"
@@ -50,7 +50,7 @@ msgstr ""
 
 #: src/Admin/Admin.php:87
 #: src/Admin/Admin.php:88
-#: src/Admin/Admin.php:264
+#: src/Admin/Admin.php:266
 msgid "Dashboard"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgid "Off"
 msgstr ""
 
 #: src/Admin/Admin.php:155
-#: src/Admin/Settings.php:276
+#: src/Admin/Settings.php:277
 msgid "Hardening"
 msgstr ""
 
@@ -119,9 +119,9 @@ msgstr ""
 
 #: src/Admin/Admin.php:229
 #: src/Admin/Expert.php:195
-#: src/Admin/Settings.php:457
+#: src/Admin/Settings.php:465
 #: src/Core/Compat/Compatibility.php:274
-#: src/Core/Login/TwoFactor.php:314
+#: src/Core/Login/TwoFactor.php:364
 msgid "Enabled"
 msgstr ""
 
@@ -134,13 +134,7 @@ msgstr ""
 msgid "Learning"
 msgstr ""
 
-#. translators: %s: coffee link
-#: src/Admin/Admin.php:248
-#, php-format
-msgid "Thanks for using PressGuard. %s"
-msgstr ""
-
-#: src/Admin/Admin.php:249
+#: src/Admin/Admin.php:250
 msgid "Buy me a coffee"
 msgstr ""
 
@@ -149,18 +143,22 @@ msgid "Debug"
 msgstr ""
 
 #: src/Admin/EventsTable.php:45
+#: src/Core/Alerts/Alerts.php:223
 msgid "Notice"
 msgstr ""
 
 #: src/Admin/EventsTable.php:46
+#: src/Core/Alerts/Alerts.php:224
 msgid "Warning"
 msgstr ""
 
 #: src/Admin/EventsTable.php:47
+#: src/Core/Alerts/Alerts.php:225
 msgid "Error"
 msgstr ""
 
 #: src/Admin/EventsTable.php:48
+#: src/Core/Alerts/Alerts.php:226
 msgid "Critical"
 msgstr ""
 
@@ -178,7 +176,7 @@ msgstr ""
 
 #: src/Admin/EventsTable.php:62
 #: src/Core/Audit/Audit.php:212
-#: src/Core/Scanner/Scanner.php:720
+#: src/Core/Scanner/Scanner.php:794
 msgid "Severity"
 msgstr ""
 
@@ -235,7 +233,7 @@ msgstr ""
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:106
 #: src/Core/Permissions/Permissions.php:143
 #: src/Core/Scanner/Scanner.php:121
-#: src/Core/Ssl/Ssl.php:165
+#: src/Core/Ssl/Ssl.php:167
 msgid "Not allowed."
 msgstr ""
 
@@ -298,6 +296,7 @@ msgid "Add a custom rule"
 msgstr ""
 
 #: src/Admin/Expert.php:218
+#: src/Admin/Expert.php:230
 msgid "ID"
 msgstr ""
 
@@ -485,121 +484,125 @@ msgstr ""
 msgid "Country codes (e.g. RU, CN, KP)"
 msgstr ""
 
-#: src/Admin/Settings.php:181
+#: src/Admin/Settings.php:177
+msgid "Comma-separated ISO 3166-1 alpha-2 codes. Examples: US United States, GB United Kingdom, DE Germany, FR France, IT Italy, ES Spain, RU Russia, CN China, IN India, IR Iran, TR Turkey, BR Brazil, CA Canada, AU Australia, JP Japan, KR South Korea, KP North Korea, SA Saudi Arabia, AE UAE, NL Netherlands, SE Sweden, PL Poland, UA Ukraine, VN Vietnam, ID Indonesia, PK Pakistan, NG Nigeria, EG Egypt, ZA South Africa, MX Mexico."
+msgstr ""
+
+#: src/Admin/Settings.php:182
 msgid "Use external geolocation lookup (no local GeoIP DB)"
 msgstr ""
 
-#: src/Admin/Settings.php:187
+#: src/Admin/Settings.php:188
 msgid "Login"
 msgstr ""
 
-#: src/Admin/Settings.php:192
+#: src/Admin/Settings.php:193
 msgid "Enable login protection"
 msgstr ""
 
-#: src/Admin/Settings.php:198
+#: src/Admin/Settings.php:199
 msgid "Lockout after failed logins"
 msgstr ""
 
-#: src/Admin/Settings.php:204
+#: src/Admin/Settings.php:205
 msgid "Max attempts"
 msgstr ""
 
-#: src/Admin/Settings.php:210
+#: src/Admin/Settings.php:211
 msgid "Counting window (seconds)"
 msgstr ""
 
-#: src/Admin/Settings.php:216
+#: src/Admin/Settings.php:217
 msgid "Enable two-factor (TOTP)"
 msgstr ""
 
-#: src/Admin/Settings.php:222
+#: src/Admin/Settings.php:223
 msgid "Require 2FA for roles (e.g. administrator, editor)"
 msgstr ""
 
-#: src/Admin/Settings.php:228
+#: src/Admin/Settings.php:229
 msgid "2FA setup grace period (days)"
 msgstr ""
 
-#: src/Admin/Settings.php:234
+#: src/Admin/Settings.php:235
 msgid "Per-account lockout (anti password-spray)"
 msgstr ""
 
-#: src/Admin/Settings.php:240
+#: src/Admin/Settings.php:241
 msgid "Max failures per account"
 msgstr ""
 
-#: src/Admin/Settings.php:246
+#: src/Admin/Settings.php:247
 msgid "Custom login URL"
 msgstr ""
 
-#: src/Admin/Settings.php:252
+#: src/Admin/Settings.php:253
 msgid "Login slug"
 msgstr ""
 
-#: src/Admin/Settings.php:258
+#: src/Admin/Settings.php:259
 msgid "Generic login errors"
 msgstr ""
 
-#: src/Admin/Settings.php:264
+#: src/Admin/Settings.php:265
 msgid "Breached-password screening (HaveIBeenPwned)"
 msgstr ""
 
-#: src/Admin/Settings.php:270
+#: src/Admin/Settings.php:271
 msgid "Block login when the password is breached"
 msgstr ""
 
-#: src/Admin/Settings.php:281
+#: src/Admin/Settings.php:282
 msgid "Enable hardening"
 msgstr ""
 
-#: src/Admin/Settings.php:287
+#: src/Admin/Settings.php:288
 msgid "Disable theme/plugin file editor"
 msgstr ""
 
-#: src/Admin/Settings.php:293
+#: src/Admin/Settings.php:294
 msgid "Disable XML-RPC"
 msgstr ""
 
-#: src/Admin/Settings.php:299
+#: src/Admin/Settings.php:300
 msgid "Hide WordPress version"
 msgstr ""
 
-#: src/Admin/Settings.php:305
+#: src/Admin/Settings.php:306
 msgid "Block PHP execution in uploads (.htaccess)"
 msgstr ""
 
-#: src/Admin/Settings.php:311
+#: src/Admin/Settings.php:312
 msgid "Deny access to sensitive files (.htaccess)"
 msgstr ""
 
-#: src/Admin/Settings.php:317
+#: src/Admin/Settings.php:318
 msgid "Block user enumeration"
 msgstr ""
 
-#: src/Admin/Settings.php:323
+#: src/Admin/Settings.php:324
 msgid "Restrict REST API for anonymous"
 msgstr ""
 
-#: src/Admin/Settings.php:329
+#: src/Admin/Settings.php:330
 msgid "Send security headers"
 msgstr ""
 
-#: src/Admin/Settings.php:371
 #: src/Admin/Settings.php:372
+#: src/Admin/Settings.php:373
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings.php:408
+#: src/Admin/Settings.php:409
 msgid "PressGuard Settings"
 msgstr ""
 
-#: src/Admin/Settings.php:410
-#: src/Core/Ssl/Ssl.php:567
+#: src/Admin/Settings.php:411
+#: src/Core/Ssl/Ssl.php:683
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Settings.php:433
+#: src/Admin/Settings.php:441
 msgid "Save Changes"
 msgstr ""
 
@@ -690,6 +693,7 @@ msgstr ""
 msgid "Back to roles"
 msgstr ""
 
+#. translators: %s: role slug.
 #: src/Core/Access/Access.php:302
 #, php-format
 msgid "Capabilities — %s"
@@ -768,7 +772,7 @@ msgid "Minimum severity"
 msgstr ""
 
 #: src/Core/Alerts/Alerts.php:233
-#: src/Core/Ssl/Ssl.php:645
+#: src/Core/Ssl/Ssl.php:773
 msgid "Email"
 msgstr ""
 
@@ -795,7 +799,7 @@ msgstr ""
 #: src/Core/Alerts/Alerts.php:247
 #: src/Core/Compat/Compatibility.php:281
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:331
-#: src/Core/Ssl/Ssl.php:634
+#: src/Core/Ssl/Ssl.php:762
 msgid "Save"
 msgstr ""
 
@@ -1074,18 +1078,18 @@ msgid "Your password appears in a known breach and must be reset before you can 
 msgstr ""
 
 #. translators: %d: seconds remaining
-#: src/Core/Login/Lockout.php:78
+#: src/Core/Login/Lockout.php:80
 #, php-format
 msgid "This account is temporarily locked. Try again in %d seconds."
 msgstr ""
 
 #. translators: %d: seconds remaining
-#: src/Core/Login/Lockout.php:96
+#: src/Core/Login/Lockout.php:98
 #, php-format
 msgid "Too many failed attempts. Try again in %d seconds."
 msgstr ""
 
-#: src/Core/Login/Login.php:92
+#: src/Core/Login/Login.php:111
 msgid "Invalid login details."
 msgstr ""
 
@@ -1098,54 +1102,66 @@ msgid "Not Found"
 msgstr ""
 
 #. translators: %d: days remaining
-#: src/Core/Login/TwoFactor.php:146
+#: src/Core/Login/TwoFactor.php:147
 #, php-format
 msgid "Two-factor authentication is required for your role. Please set it up within %d day(s) on your profile."
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:149
+#: src/Core/Login/TwoFactor.php:150
 msgid "Two-factor authentication is required. Set it up on your profile to continue."
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:174
+#: src/Core/Login/TwoFactor.php:176
 msgid "<strong>Two-factor code required.</strong> Enter the code from your authenticator app."
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:193
+#: src/Core/Login/TwoFactor.php:195
 msgid "<strong>Invalid two-factor code.</strong> Please try again."
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:257
-msgid "Two-factor code (if enabled)"
+#: src/Core/Login/TwoFactor.php:288
+msgid "Two-factor code"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:308
+#: src/Core/Login/TwoFactor.php:358
 msgid "PressGuard — Two-Factor Authentication"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:311
+#: src/Core/Login/TwoFactor.php:361
 #: src/Core/Permissions/Permissions.php:232
 msgid "Status"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:317
+#: src/Core/Login/TwoFactor.php:367
+msgid "Save these one-time backup codes somewhere safe. They are shown only once."
+msgstr ""
+
+#: src/Core/Login/TwoFactor.php:372
+msgid "Generate new backup codes on save (invalidates all previous codes)."
+msgstr ""
+
+#: src/Core/Login/TwoFactor.php:377
 msgid "Disable two-factor authentication"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:321
+#: src/Core/Login/TwoFactor.php:381
 msgid "Scan this key in your authenticator app, then enter a code to confirm."
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:328
+#: src/Core/Login/TwoFactor.php:388
 msgid "Verification code"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:334
+#: src/Core/Login/TwoFactor.php:394
 msgid "Enable two-factor authentication"
 msgstr ""
 
-#: src/Core/Login/TwoFactor.php:381
+#: src/Core/Login/TwoFactor.php:445
 msgid "The two-factor code did not match. 2FA was not enabled."
+msgstr ""
+
+#: src/Core/Login/TwoFactor.php:483
+msgid "Backup codes could not be saved. Try generating them again from your profile."
 msgstr ""
 
 #: src/Core/Permissions/Permissions.php:57
@@ -1205,6 +1221,7 @@ msgstr ""
 msgid "Change this permission? You can revert via your host if needed."
 msgstr ""
 
+#. translators: %o: recommended file permission in octal.
 #: src/Core/Permissions/Permissions.php:256
 #, php-format
 msgid "Fix to %o"
@@ -1222,220 +1239,417 @@ msgstr ""
 msgid "Scan complete."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:197
+#. translators: 1: number of scanned files, 2: total number of files.
+#: src/Core/Scanner/Scanner.php:198
 #, php-format
 msgid "%1$d / %2$d files"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:492
+#: src/Core/Scanner/Scanner.php:199
+msgid "The scan could not obtain a database lock. Try again later."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:554
 msgid "Core file missing."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:499
+#: src/Core/Scanner/Scanner.php:561
 msgid "Core file does not match the official checksum."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:620
+#: src/Core/Scanner/Scanner.php:677
 msgid "Permanently delete this file?"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:621
+#: src/Core/Scanner/Scanner.php:678
 msgid "Move this file to quarantine (web-inaccessible)?"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:655
+#: src/Core/Scanner/Scanner.php:704
+msgid "Malware"
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:706
+msgid "Missing core file"
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:707
+msgid "Modified core file"
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:718
 msgid "Malware &amp; Integrity Scan"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:656
+#: src/Core/Scanner/Scanner.php:719
 msgid "Scans every file (including all .htaccess files) and verifies WordPress core. The scan continues on the server even if you close this tab."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:660
+#: src/Core/Scanner/Scanner.php:723
 msgid "Run scan now"
 msgstr ""
 
 #. translators: 1: files scanned, 2: findings, 3: seconds
-#: src/Core/Scanner/Scanner.php:674
+#: src/Core/Scanner/Scanner.php:737
 #, php-format
 msgid "Scanned %1$d files — %2$d findings%3$s."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:708
+#: src/Core/Scanner/Scanner.php:760
+msgid "File deleted."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:761
+msgid "File moved to quarantine."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:764
+msgid "No file change was made."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:775
 msgid "Scan report"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:711
+#: src/Core/Scanner/Scanner.php:777
+msgid "The scan stopped because its queue or report could not be read or written. Check that the uploads directory is writable, then start a new scan."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:779
+msgid "WordPress core integrity was not verified because the official checksums could not be retrieved."
+msgstr ""
+
+#: src/Core/Scanner/Scanner.php:783
 msgid "Modified core files detected. Reinstall WordPress core to restore the originals:"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:712
+#: src/Core/Scanner/Scanner.php:784
 msgid "Reinstall core"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:716
-msgid "No threats found."
+#: src/Core/Scanner/Scanner.php:789
+msgid "No threats found in the checks that ran."
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:721
-#: src/Core/Ssl/Ssl.php:581
+#: src/Core/Scanner/Scanner.php:795
+#: src/Core/Ssl/Ssl.php:697
 msgid "Type"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:722
+#: src/Core/Scanner/Scanner.php:796
 msgid "File"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:723
+#: src/Core/Scanner/Scanner.php:797
 msgid "Detail"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:724
+#: src/Core/Scanner/Scanner.php:798
 msgid "Action"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:736
+#: src/Core/Scanner/Scanner.php:810
 msgid "Quarantine"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:737
+#: src/Core/Scanner/Scanner.php:811
 msgid "Delete"
 msgstr ""
 
-#: src/Core/Scanner/Scanner.php:745
+#. translators: %d: total number of findings.
+#: src/Core/Scanner/Scanner.php:819
 #, php-format
 msgid "Showing first 1000 of %d findings."
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:157
+#: src/Core/Ssl/Acme.php:153
+msgid "Invalid ACME directory response."
+msgstr ""
+
+#: src/Core/Ssl/Acme.php:166
+msgid "Failed to get ACME nonce."
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:217
+#, php-format
+msgid "ACME request failed: %s"
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:240
+#, php-format
+msgid "ACME GET failed: %s"
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:263
+#, php-format
+msgid "ACME account registration failed: %s"
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:285
+#, php-format
+msgid "ACME new order failed: %s"
+msgstr ""
+
+#: src/Core/Ssl/Acme.php:362
+msgid "Failed to generate CSR."
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:383
+#, php-format
+msgid "ACME finalize failed: %s"
+msgstr ""
+
+#: src/Core/Ssl/Acme.php:396
+msgid "ACME order became invalid."
+msgstr ""
+
+#: src/Core/Ssl/Acme.php:401
+msgid "Certificate was not issued in time."
+msgstr ""
+
+#. translators: %s: domain.
+#: src/Core/Ssl/CloudflareDns.php:55
+#, php-format
+msgid "Cloudflare zone not found for %s"
+msgstr ""
+
+#: src/Core/Ssl/CloudflareDns.php:77
+msgid "Cloudflare TXT create failed."
+msgstr ""
+
+#. translators: %s: error details.
+#: src/Core/Ssl/CloudflareDns.php:139
+#, php-format
+msgid "Cloudflare API error: %s"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:159
 msgid "SSL"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:562
-msgid "SSL / HTTPS"
+#: src/Core/Ssl/Ssl.php:241
+#: src/Core/Ssl/Ssl.php:340
+msgid "Domains and email are required."
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:565
+#: src/Core/Ssl/Ssl.php:247
+#: src/Core/Ssl/Ssl.php:349
+msgid "OpenSSL is not available on this host."
+msgstr ""
+
+#. translators: 1: validation status, 2: domain.
+#: src/Core/Ssl/Ssl.php:277
+#, php-format
+msgid "Challenge failed (%1$s) for %2$s."
+msgstr ""
+
+#. translators: %s: list of domains.
+#: src/Core/Ssl/Ssl.php:295
+#, php-format
+msgid "Certificate issued for %s."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:301
+msgid "Certificate issued. Install it or follow the guidance below."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:372
+msgid "No DNS-01 challenge offered."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:400
+msgid "Add the TXT records below, then click Continue."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:422
+msgid "No pending certificate request."
+msgstr ""
+
+#. translators: %s: domain.
+#: src/Core/Ssl/Ssl.php:438
+#, php-format
+msgid "DNS validation failed for %s. Check the TXT record."
+msgstr ""
+
+#. translators: %s: list of domains.
+#: src/Core/Ssl/Ssl.php:458
+#, php-format
+msgid "Certificate issued via manual DNS for %s."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:464
+#: src/Core/Ssl/Ssl.php:681
 msgid "Certificate issued."
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:569
-msgid "Add the DNS TXT record(s) below at your DNS/CDN provider, wait a minute for propagation, then click Continue."
+#. translators: %s: ACME challenge type.
+#: src/Core/Ssl/Ssl.php:492
+#, php-format
+msgid "No %s challenge offered."
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:578
-msgid "Pending DNS-01 — add these TXT records"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:582
-msgid "Name / Host"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:583
-msgid "Value"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:600
-msgid "I added the records — Continue"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:606
-msgid "Cancel"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:613
-msgid "Connection"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:614
-msgid "HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:614
-msgid "Not secure"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:618
-msgid "Certificate expires"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:624
-msgid "HTTPS enforcement"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:630
-msgid "Force HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:630
-msgid "Redirect all traffic to HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:631
-msgid "Fix mixed content"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:631
-msgid "Rewrite insecure site URLs on the front end"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:632
-msgid "HSTS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:632
-msgid "Send Strict-Transport-Security (only over HTTPS)"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:637
-msgid "Issue a free Let’s Encrypt certificate"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:638
-msgid "Obtains a certificate via ACME. HTTP-01 works for normal domains; DNS-01 (Cloudflare) is for wildcards or when HTTP-01 is blocked. Installing the cert into the web server depends on your host — where we can’t install it, the cert and key are stored for manual installation."
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:644
-msgid "Domains"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:646
-msgid "Method"
+#: src/Core/Ssl/Ssl.php:504
+msgid "DNS-01 requires a Cloudflare API token."
 msgstr ""
 
 #: src/Core/Ssl/Ssl.php:651
-msgid "HTTP-01 for a normal domain; DNS-01 for wildcards or behind a CDN."
+msgid "PressGuard: Your certificate needs manual DNS renewal. Request a new certificate and publish the new TXT records."
 msgstr ""
 
 #: src/Core/Ssl/Ssl.php:653
+msgid "Open SSL settings"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:672
+msgid "Certificate issued successfully."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:673
+msgid "Automatic renewal failed."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:674
+msgid "Manual DNS renewal is due."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:678
+msgid "SSL / HTTPS"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:685
+msgid "Add the DNS TXT record(s) below at your DNS/CDN provider, wait a minute for propagation, then click Continue."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:694
+msgid "Pending DNS-01 — add these TXT records"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:698
+msgid "Name / Host"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:699
+msgid "Value"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:716
+msgid "I added the records — Continue"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:722
+msgid "Cancel"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:729
+msgid "Connection"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:730
+msgid "HTTPS"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:730
+msgid "Not secure"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:734
+msgid "Certificate expires"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:740
+msgid "Manual DNS-01 does not renew automatically. Each renewal requires publishing new TXT records."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:743
+msgid "Latest certificate status:"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:752
+msgid "HTTPS enforcement"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:758
+msgid "Force HTTPS"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:758
+msgid "Redirect all traffic to HTTPS"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:759
+msgid "Fix mixed content"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:759
+msgid "Rewrite insecure site URLs on the front end"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:760
+msgid "HSTS"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:760
+msgid "Send Strict-Transport-Security (only over HTTPS)"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:765
+msgid "Issue a free Let’s Encrypt certificate"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:766
+msgid "Obtains a certificate via ACME. HTTP-01 works for normal domains; DNS-01 (Cloudflare) is for wildcards or when HTTP-01 is blocked. Installing the cert into the web server depends on your host — where we can’t install it, the cert and key are stored for manual installation."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:772
+msgid "Domains"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:774
+msgid "Method"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:777
+msgid "DNS-01 (wildcard / any CDN)"
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:779
+msgid "HTTP-01 for a normal domain; DNS-01 for wildcards or behind a CDN."
+msgstr ""
+
+#: src/Core/Ssl/Ssl.php:781
 msgid "DNS-01 provider"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:655
+#: src/Core/Ssl/Ssl.php:783
 msgid "Manual (any provider — add TXT yourself)"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:656
+#: src/Core/Ssl/Ssl.php:784
 msgid "Cloudflare (automatic)"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:659
+#: src/Core/Ssl/Ssl.php:787
 msgid "Cloudflare API token"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:659
+#: src/Core/Ssl/Ssl.php:787
 msgid "Only for the Cloudflare automatic provider."
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:660
+#: src/Core/Ssl/Ssl.php:788
 msgid "Staging"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:660
+#: src/Core/Ssl/Ssl.php:788
 msgid "Use the Let’s Encrypt staging environment (for testing)"
 msgstr ""
 
-#: src/Core/Ssl/Ssl.php:662
+#: src/Core/Ssl/Ssl.php:790
 msgid "Request certificate"
 msgstr ""
 

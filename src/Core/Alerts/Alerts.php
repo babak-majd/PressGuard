@@ -220,10 +220,10 @@ final class Alerts implements Module {
 						<select name="min_severity">
 							<?php
 							foreach ( array(
-								2 => 'Notice',
-								3 => 'Warning',
-								4 => 'Error',
-								5 => 'Critical',
+								2 => __( 'Notice', 'pressguard' ),
+								3 => __( 'Warning', 'pressguard' ),
+								4 => __( 'Error', 'pressguard' ),
+								5 => __( 'Critical', 'pressguard' ),
 							) as $lvl => $lbl ) :
 								?>
 								<option value="<?php echo (int) $lvl; ?>" <?php selected( (int) $c->get( 'alerts.min_severity', 4 ), $lvl ); ?>><?php echo esc_html( $lbl ); ?></option>

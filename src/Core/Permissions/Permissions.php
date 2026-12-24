@@ -253,7 +253,7 @@ final class Permissions implements Module {
 									<?php wp_nonce_field( 'pressguard_fix_perms' ); ?>
 									<button type="submit" class="button button-small"
 										onclick="return confirm('<?php echo esc_js( __( 'Change this permission? You can revert via your host if needed.', 'pressguard' ) ); ?>');">
-										<?php echo esc_html( sprintf( __( 'Fix to %o', 'pressguard' ), $row['recommended'] ) ); ?>
+										<?php echo esc_html( sprintf( /* translators: %o: recommended file permission in octal. */ __( 'Fix to %o', 'pressguard' ), $row['recommended'] ) ); ?>
 									</button>
 								</form>
 							<?php endif; ?>

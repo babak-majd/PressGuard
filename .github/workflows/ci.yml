@@ -42,3 +42,24 @@ jobs:
         run: composer analyse
       - name: PHPUnit
         run: composer test
+
+  translations:
+    name: Translation catalogs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gettext tools
+        run: sudo apt-get update && sudo apt-get install --yes gettext
+      - name: Check template, coverage, and compiled catalogs
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --entrypoint wp \
+            -v "$PWD:/work:ro" -v "$RUNNER_TEMP:/output" -w /work wordpress:cli-php8.2 \
+            i18n make-pot . /output/pressguard.pot --exclude=vendor,tests --skip-audit
+          msgcmp --no-fuzzy-matching --use-untranslated languages/pressguard.pot "$RUNNER_TEMP/pressguard.pot"
+          msgcmp --no-fuzzy-matching --use-untranslated "$RUNNER_TEMP/pressguard.pot" languages/pressguard.pot
+          msgcmp --no-fuzzy-matching languages/pressguard-fa_IR.po languages/pressguard.pot
+          for catalog in languages/*.po; do
+            msgcmp --no-fuzzy-matching --use-untranslated "$catalog" languages/pressguard.pot
+            msgfmt --check --statistics -o "$RUNNER_TEMP/pressguard.mo" "$catalog"
+            cmp "$RUNNER_TEMP/pressguard.mo" "${catalog%.po}.mo"
+          done

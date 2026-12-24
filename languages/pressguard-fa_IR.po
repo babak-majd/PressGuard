@@ -2,15 +2,15 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PressGuard 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pressguard\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: PressGuard 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/work\n"
+"Last-Translator: PressGuard contributors\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T16:55:36+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pressguard\n"
 
@@ -20,37 +20,37 @@ msgstr ""
 #: src/Admin/Admin.php:77
 #: src/Admin/Admin.php:167
 msgid "PressGuard"
-msgstr ""
+msgstr "پرس‌گارد"
 
 #. Plugin URI of the plugin
 #: pressguard.php
 msgid "https://github.com/babak-majd/PressGuard"
-msgstr ""
+msgstr "https://github.com/babak-majd/PressGuard"
 
 #. Description of the plugin
 #: pressguard.php
 msgid "Complete, free WordPress security — firewall, login protection, hardening, malware & security scanning, roles & activity, SSL and more. Nothing less than the big paid plugins, fully free."
-msgstr ""
+msgstr "افزونهٔ امنیتی رایگان و کامل وردپرس: فایروال، حفاظت از ورود، مقاوم‌سازی، اسکن بدافزار، مدیریت نقش‌ها و فعالیت‌ها، SSL و موارد بیشتر."
 
 #. Author of the plugin
 #: pressguard.php
 msgid "Babak Majd"
-msgstr ""
+msgstr "بابک مجد"
 
 #. Author URI of the plugin
 #: pressguard.php
 msgid "https://bobclub.ir"
-msgstr ""
+msgstr "https://bobclub.ir"
 
 #. translators: 1: required PHP version, 2: required WordPress version
 #: pressguard.php:60
 #, php-format
 msgid "PressGuard requires PHP %1$s+ and WordPress %2$s+. The plugin is inactive until the environment is updated."
-msgstr ""
+msgstr "پرس‌گارد به PHP نسخهٔ %1$s یا بالاتر و وردپرس نسخهٔ %2$s یا بالاتر نیاز دارد. افزونه تا به‌روزرسانی محیط غیرفعال می‌ماند."
 
 #: src/Admin/Admin.php:87
 #: src/Admin/Admin.php:88
-#: src/Admin/Admin.php:264
+#: src/Admin/Admin.php:266
 msgid "Dashboard"
 msgstr "پیشخوان"
 
@@ -81,47 +81,47 @@ msgid "Off"
 msgstr "خاموش"
 
 #: src/Admin/Admin.php:155
-#: src/Admin/Settings.php:276
+#: src/Admin/Settings.php:277
 msgid "Hardening"
 msgstr "سخت‌سازی"
 
 #: src/Admin/Admin.php:160
 msgid "Extended WAF"
-msgstr ""
+msgstr "فایروال پیشرفته"
 
 #: src/Admin/Admin.php:161
 msgid "Active (pre-WordPress)"
-msgstr ""
+msgstr "فعال (پیش از وردپرس)"
 
 #: src/Admin/Admin.php:161
 msgid "Not installed"
-msgstr ""
+msgstr "نصب نشده"
 
 #: src/Admin/Admin.php:169
 msgid "Complete, free WordPress security. More modules arrive as you enable them."
-msgstr ""
+msgstr "امنیت کامل و رایگان وردپرس. با فعال‌کردن ماژول‌های دیگر، امکانات بیشتری در دسترس قرار می‌گیرد."
 
 #: src/Admin/Admin.php:183
 msgid "If PressGuard saves you time:"
-msgstr ""
+msgstr "اگر پرس‌گارد در وقت شما صرفه‌جویی می‌کند:"
 
 #: src/Admin/Admin.php:185
 msgid "buy me a coffee"
-msgstr ""
+msgstr "برایم یک قهوه بخر"
 
 #: src/Admin/Admin.php:207
 msgid "Security events and user activity. Older rows are purged automatically to keep the database lean."
-msgstr ""
+msgstr "رویدادهای امنیتی و فعالیت کاربران. ردیف‌های قدیمی برای سبک نگه‌داشتن پایگاه داده به‌طور خودکار پاک می‌شوند."
 
 #: src/Admin/Admin.php:212
 msgid "Search"
-msgstr ""
+msgstr "جست‌وجو"
 
 #: src/Admin/Admin.php:229
 #: src/Admin/Expert.php:195
-#: src/Admin/Settings.php:457
+#: src/Admin/Settings.php:465
 #: src/Core/Compat/Compatibility.php:274
-#: src/Core/Login/TwoFactor.php:314
+#: src/Core/Login/TwoFactor.php:364
 msgid "Enabled"
 msgstr "فعال"
 
@@ -132,53 +132,51 @@ msgstr "فقط تشخیص"
 
 #: src/Admin/Admin.php:233
 msgid "Learning"
-msgstr ""
+msgstr "یادگیری"
 
-#. translators: %s: coffee link
-#: src/Admin/Admin.php:248
-#, php-format
-msgid "Thanks for using PressGuard. %s"
-msgstr ""
-
-#: src/Admin/Admin.php:249
+#: src/Admin/Admin.php:250
 msgid "Buy me a coffee"
-msgstr ""
+msgstr "برایم یک قهوه بخر"
 
 #: src/Admin/EventsTable.php:44
 msgid "Debug"
-msgstr ""
+msgstr "اشکال‌زدایی"
 
 #: src/Admin/EventsTable.php:45
+#: src/Core/Alerts/Alerts.php:223
 msgid "Notice"
-msgstr ""
+msgstr "اطلاع"
 
 #: src/Admin/EventsTable.php:46
+#: src/Core/Alerts/Alerts.php:224
 msgid "Warning"
-msgstr ""
+msgstr "هشدار"
 
 #: src/Admin/EventsTable.php:47
+#: src/Core/Alerts/Alerts.php:225
 msgid "Error"
-msgstr ""
+msgstr "خطا"
 
 #: src/Admin/EventsTable.php:48
+#: src/Core/Alerts/Alerts.php:226
 msgid "Critical"
-msgstr ""
+msgstr "بحرانی"
 
 #: src/Admin/EventsTable.php:59
 msgid "Time"
-msgstr ""
+msgstr "زمان"
 
 #: src/Admin/EventsTable.php:60
 msgid "Module"
-msgstr ""
+msgstr "ماژول"
 
 #: src/Admin/EventsTable.php:61
 msgid "Event"
-msgstr ""
+msgstr "رویداد"
 
 #: src/Admin/EventsTable.php:62
 #: src/Core/Audit/Audit.php:212
-#: src/Core/Scanner/Scanner.php:720
+#: src/Core/Scanner/Scanner.php:794
 msgid "Severity"
 msgstr "شدت"
 
@@ -196,31 +194,31 @@ msgstr "جزئیات"
 
 #: src/Admin/EventsTable.php:232
 msgid "Filter by module"
-msgstr ""
+msgstr "فیلتر بر اساس ماژول"
 
 #: src/Admin/EventsTable.php:234
 msgid "All modules"
-msgstr ""
+msgstr "همهٔ ماژول‌ها"
 
 #: src/Admin/EventsTable.php:240
 msgid "Filter by severity"
-msgstr ""
+msgstr "فیلتر بر اساس شدت"
 
 #: src/Admin/EventsTable.php:242
 msgid "All severities"
-msgstr ""
+msgstr "همهٔ سطوح شدت"
 
 #: src/Admin/EventsTable.php:248
 msgid "Filter"
-msgstr ""
+msgstr "فیلتر"
 
 #: src/Admin/EventsTable.php:257
 msgid "No activity recorded yet."
-msgstr ""
+msgstr "هنوز فعالیتی ثبت نشده است."
 
 #: src/Admin/Expert.php:48
 msgid "Expert (Rules & IPs)"
-msgstr ""
+msgstr "پیشرفته (قواعد و IPها)"
 
 #: src/Admin/Expert.php:48
 msgid "Expert"
@@ -235,13 +233,13 @@ msgstr "پیشرفته"
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:106
 #: src/Core/Permissions/Permissions.php:143
 #: src/Core/Scanner/Scanner.php:121
-#: src/Core/Ssl/Ssl.php:165
+#: src/Core/Ssl/Ssl.php:167
 msgid "Not allowed."
 msgstr "مجاز نیست."
 
 #: src/Admin/Expert.php:172
 msgid "Expert — Rules & IPs"
-msgstr ""
+msgstr "پیشرفته — قواعد و IPها"
 
 #: src/Admin/Expert.php:174
 #: src/Core/Access/Access.php:262
@@ -252,98 +250,99 @@ msgstr "ذخیره شد."
 
 #: src/Admin/Expert.php:177
 msgid "IP access lists"
-msgstr ""
+msgstr "فهرست‌های دسترسی IP"
 
 #: src/Admin/Expert.php:182
 msgid "Whitelist (bypass everything)"
-msgstr ""
+msgstr "فهرست مجاز (معاف از همهٔ بررسی‌ها)"
 
 #: src/Admin/Expert.php:182
 msgid "one IP or CIDR per line"
-msgstr ""
+msgstr "یک IP یا بازهٔ CIDR در هر خط"
 
 #: src/Admin/Expert.php:184
 msgid "Blacklist (always block)"
-msgstr ""
+msgstr "فهرست مسدود (همیشه مسدود)"
 
 #: src/Admin/Expert.php:186
 msgid "Save IP lists"
-msgstr ""
+msgstr "ذخیرهٔ فهرست‌های IP"
 
 #: src/Admin/Expert.php:189
 msgid "Firewall rules"
-msgstr ""
+msgstr "قواعد فایروال"
 
 #: src/Admin/Expert.php:196
 msgid "Rule"
-msgstr ""
+msgstr "قاعده"
 
 #: src/Admin/Expert.php:197
 #: src/Admin/Expert.php:221
 msgid "Category"
-msgstr ""
+msgstr "دسته"
 
 #: src/Admin/Expert.php:198
 #: src/Admin/Expert.php:220
 #: src/Admin/Expert.php:230
 msgid "Score"
-msgstr ""
+msgstr "امتیاز"
 
 #: src/Admin/Expert.php:209
 msgid "Save rule overrides"
-msgstr ""
+msgstr "ذخیرهٔ تغییرات قواعد"
 
 #: src/Admin/Expert.php:212
 msgid "Add a custom rule"
-msgstr ""
+msgstr "افزودن قاعدهٔ سفارشی"
 
 #: src/Admin/Expert.php:218
+#: src/Admin/Expert.php:230
 msgid "ID"
-msgstr ""
+msgstr "شناسه"
 
 #: src/Admin/Expert.php:219
 msgid "Regex pattern"
-msgstr ""
+msgstr "الگوی عبارت منظم"
 
 #: src/Admin/Expert.php:219
 msgid "Without delimiters; matched case-insensitively."
-msgstr ""
+msgstr "بدون جداکننده؛ بزرگی و کوچکی حروف در تطبیق اثری ندارد."
 
 #: src/Admin/Expert.php:222
 msgid "Targets"
-msgstr ""
+msgstr "بخش‌های مورد بررسی"
 
 #: src/Admin/Expert.php:224
 msgid "Add custom rule"
-msgstr ""
+msgstr "افزودن قاعدهٔ سفارشی"
 
 #: src/Admin/Expert.php:229
 msgid "Your custom rules"
-msgstr ""
+msgstr "قواعد سفارشی شما"
 
 #: src/Admin/Expert.php:230
 msgid "Pattern"
-msgstr ""
+msgstr "الگو"
 
 #: src/Admin/Expert.php:242
 msgid "Remove"
-msgstr ""
+msgstr "حذف"
 
 #: src/Admin/ImportExport.php:61
 msgid "Tools (Import / Export)"
-msgstr ""
+msgstr "ابزارها (درون‌ریزی و برون‌بری)"
 
 #: src/Admin/ImportExport.php:61
 msgid "Tools"
-msgstr ""
+msgstr "ابزارها"
 
 #: src/Admin/ImportExport.php:107
 msgid "No file uploaded."
-msgstr ""
+msgstr "فایلی بارگذاری نشد."
 
 #: src/Admin/ImportExport.php:112
 msgid "Not a valid PressGuard export file."
-msgstr ""
+msgstr "این فایل، خروجی معتبر پرس‌گارد نیست."
 
 #: src/Admin/ImportExport.php:189
 msgid "Import / Export"
@@ -351,43 +350,43 @@ msgstr "ورود / خروج"
 
 #: src/Admin/ImportExport.php:191
 msgid "Settings imported."
-msgstr ""
+msgstr "تنظیمات درون‌ریزی شد."
 
 #: src/Admin/ImportExport.php:193
 msgid "Skipped (environment-dependent or sensitive):"
-msgstr ""
+msgstr "موارد ردشده (وابسته به محیط یا محرمانه):"
 
 #: src/Admin/ImportExport.php:203
 msgid "Import failed."
-msgstr ""
+msgstr "درون‌ریزی ناموفق بود."
 
 #: src/Admin/ImportExport.php:206
 msgid "Export"
-msgstr ""
+msgstr "برون‌بری"
 
 #: src/Admin/ImportExport.php:207
 msgid "Download all settings as JSON (secrets and API tokens are excluded)."
-msgstr ""
+msgstr "همهٔ تنظیمات را به‌صورت JSON دریافت کنید (مقادیر محرمانه و توکن‌ها در فایل نیستند)."
 
 #: src/Admin/ImportExport.php:211
 msgid "Export settings"
-msgstr ""
+msgstr "برون‌بری تنظیمات"
 
 #: src/Admin/ImportExport.php:214
 msgid "Import"
-msgstr ""
+msgstr "درون‌ریزی"
 
 #: src/Admin/ImportExport.php:220
 msgid "Merge with current settings"
-msgstr ""
+msgstr "ادغام با تنظیمات فعلی"
 
 #: src/Admin/ImportExport.php:222
 msgid "Replace all settings"
-msgstr ""
+msgstr "جایگزینی همهٔ تنظیمات"
 
 #: src/Admin/ImportExport.php:224
 msgid "Import settings"
-msgstr ""
+msgstr "درون‌ریزی تنظیمات"
 
 #: src/Admin/Settings.php:48
 msgid "General"
@@ -399,207 +398,211 @@ msgstr "حالت فایروال"
 
 #: src/Admin/Settings.php:55
 msgid "Learning (log only)"
-msgstr ""
+msgstr "یادگیری (فقط ثبت رویداد)"
 
 #: src/Admin/Settings.php:57
 msgid "Enabled (block)"
-msgstr ""
+msgstr "فعال (مسدودسازی)"
 
 #: src/Admin/Settings.php:64
 msgid "Behavioural risk scoring"
-msgstr ""
+msgstr "امتیازدهی ریسک بر اساس رفتار"
 
 #: src/Admin/Settings.php:70
 msgid "Risk score to block an IP"
-msgstr ""
+msgstr "آستانهٔ امتیاز ریسک برای مسدودکردن IP"
 
 #: src/Admin/Settings.php:76
 msgid "Log front-end traffic (Live Traffic)"
-msgstr ""
+msgstr "ثبت درخواست‌های سایت (ترافیک زنده)"
 
 #: src/Admin/Settings.php:82
 msgid "GeoLite2 .mmdb path (optional, for country lookup)"
-msgstr ""
+msgstr "مسیر فایل GeoLite2 با پسوند .mmdb (اختیاری، برای شناسایی کشور)"
 
 #: src/Admin/Settings.php:88
 msgid "Delete all PressGuard data when the plugin is uninstalled"
-msgstr ""
+msgstr "پاک‌کردن تمام داده‌های پرس‌گارد هنگام حذف افزونه"
 
 #: src/Admin/Settings.php:99
 msgid "Enable firewall"
-msgstr ""
+msgstr "فعال‌کردن فایروال"
 
 #: src/Admin/Settings.php:105
 msgid "Anomaly score threshold"
-msgstr ""
+msgstr "آستانهٔ امتیاز ناهنجاری"
 
 #: src/Admin/Settings.php:111
 msgid "Learn allowlist in Learning mode (reduce false positives)"
-msgstr ""
+msgstr "یادگیری فهرست مجاز در حالت یادگیری (کاهش تشخیص اشتباه)"
 
 #: src/Admin/Settings.php:117
 msgid "Enable rate limiting"
-msgstr ""
+msgstr "فعال‌کردن محدودیت نرخ درخواست"
 
 #: src/Admin/Settings.php:123
 msgid "Max requests / window"
-msgstr ""
+msgstr "حداکثر درخواست در هر بازه"
 
 #: src/Admin/Settings.php:129
 msgid "Window (seconds)"
-msgstr ""
+msgstr "بازهٔ زمانی (ثانیه)"
 
 #: src/Admin/Settings.php:135
 msgid "Block empty User-Agents"
-msgstr ""
+msgstr "مسدودکردن درخواست‌های بدون User-Agent"
 
 #: src/Admin/Settings.php:141
 msgid "Under Attack mode (manual)"
-msgstr ""
+msgstr "حالت «تحت حمله» (دستی)"
 
 #: src/Admin/Settings.php:147
 msgid "Auto Under Attack on detected surge"
-msgstr ""
+msgstr "فعال‌سازی خودکار «تحت حمله» هنگام جهش حملات"
 
 #: src/Admin/Settings.php:153
 msgid "Extended WAF (run before WordPress via auto_prepend_file)"
-msgstr ""
+msgstr "فایروال پیشرفته (اجرا پیش از وردپرس با auto_prepend_file)"
 
 #: src/Admin/Settings.php:159
 msgid "Country blocking"
-msgstr ""
+msgstr "مسدودسازی بر اساس کشور"
 
 #: src/Admin/Settings.php:165
 msgid "Country mode"
-msgstr ""
+msgstr "سیاست دسترسی کشورها"
 
 #: src/Admin/Settings.php:167
 msgid "Block listed countries"
-msgstr ""
+msgstr "مسدودکردن کشورهای فهرست"
 
 #: src/Admin/Settings.php:168
 msgid "Allow only listed countries"
-msgstr ""
+msgstr "فقط اجازه به کشورهای فهرست"
 
 #: src/Admin/Settings.php:175
 msgid "Country codes (e.g. RU, CN, KP)"
-msgstr ""
+msgstr "کد کشورها (مثل RU، CN، KP)"
 
-#: src/Admin/Settings.php:181
+#: src/Admin/Settings.php:177
+msgid "Comma-separated ISO 3166-1 alpha-2 codes. Examples: US United States, GB United Kingdom, DE Germany, FR France, IT Italy, ES Spain, RU Russia, CN China, IN India, IR Iran, TR Turkey, BR Brazil, CA Canada, AU Australia, JP Japan, KR South Korea, KP North Korea, SA Saudi Arabia, AE UAE, NL Netherlands, SE Sweden, PL Poland, UA Ukraine, VN Vietnam, ID Indonesia, PK Pakistan, NG Nigeria, EG Egypt, ZA South Africa, MX Mexico."
+msgstr "کدهای دوحرفی ISO 3166-1 را با ویرگول جدا کنید. نمونه‌ها: US آمریکا، GB بریتانیا، DE آلمان، FR فرانسه، IT ایتالیا، ES اسپانیا، RU روسیه، CN چین، IN هند، IR ایران، TR ترکیه، BR برزیل، CA کانادا، AU استرالیا، JP ژاپن، KR کرهٔ جنوبی، KP کرهٔ شمالی، SA عربستان سعودی، AE امارات، NL هلند، SE سوئد، PL لهستان، UA اوکراین، VN ویتنام، ID اندونزی، PK پاکستان، NG نیجریه، EG مصر، ZA آفریقای جنوبی، MX مکزیک."
+
+#: src/Admin/Settings.php:182
 msgid "Use external geolocation lookup (no local GeoIP DB)"
-msgstr ""
+msgstr "جست‌وجوی موقعیت جغرافیایی از سرویس بیرونی (بدون پایگاه دادهٔ محلی)"
 
-#: src/Admin/Settings.php:187
+#: src/Admin/Settings.php:188
 msgid "Login"
 msgstr "ورود"
 
-#: src/Admin/Settings.php:192
+#: src/Admin/Settings.php:193
 msgid "Enable login protection"
-msgstr ""
+msgstr "فعال‌کردن حفاظت از ورود"
 
-#: src/Admin/Settings.php:198
+#: src/Admin/Settings.php:199
 msgid "Lockout after failed logins"
-msgstr ""
+msgstr "قفل موقت پس از ورودهای ناموفق"
 
-#: src/Admin/Settings.php:204
+#: src/Admin/Settings.php:205
 msgid "Max attempts"
-msgstr ""
+msgstr "حداکثر تلاش‌ها"
 
-#: src/Admin/Settings.php:210
+#: src/Admin/Settings.php:211
 msgid "Counting window (seconds)"
-msgstr ""
+msgstr "بازهٔ شمارش (ثانیه)"
 
-#: src/Admin/Settings.php:216
+#: src/Admin/Settings.php:217
 msgid "Enable two-factor (TOTP)"
-msgstr ""
+msgstr "فعال‌کردن احراز هویت دومرحله‌ای (TOTP)"
 
-#: src/Admin/Settings.php:222
+#: src/Admin/Settings.php:223
 msgid "Require 2FA for roles (e.g. administrator, editor)"
-msgstr ""
+msgstr "الزام احراز هویت دومرحله‌ای برای نقش‌ها (مثل administrator و editor)"
 
-#: src/Admin/Settings.php:228
+#: src/Admin/Settings.php:229
 msgid "2FA setup grace period (days)"
-msgstr ""
+msgstr "مهلت راه‌اندازی احراز هویت دومرحله‌ای (روز)"
 
-#: src/Admin/Settings.php:234
+#: src/Admin/Settings.php:235
 msgid "Per-account lockout (anti password-spray)"
-msgstr ""
+msgstr "قفل موقت به‌ازای هر حساب (مقابله با آزمودن یک رمز روی چند حساب)"
 
-#: src/Admin/Settings.php:240
+#: src/Admin/Settings.php:241
 msgid "Max failures per account"
-msgstr ""
+msgstr "حداکثر تلاش ناموفق برای هر حساب"
 
-#: src/Admin/Settings.php:246
+#: src/Admin/Settings.php:247
 msgid "Custom login URL"
-msgstr ""
+msgstr "نشانی سفارشی ورود"
 
-#: src/Admin/Settings.php:252
+#: src/Admin/Settings.php:253
 msgid "Login slug"
-msgstr ""
+msgstr "نامک ورود"
 
-#: src/Admin/Settings.php:258
+#: src/Admin/Settings.php:259
 msgid "Generic login errors"
-msgstr ""
+msgstr "نمایش پیام عمومی برای خطاهای ورود"
 
-#: src/Admin/Settings.php:264
+#: src/Admin/Settings.php:265
 msgid "Breached-password screening (HaveIBeenPwned)"
-msgstr ""
+msgstr "بررسی رمزهای افشاشده (HaveIBeenPwned)"
 
-#: src/Admin/Settings.php:270
+#: src/Admin/Settings.php:271
 msgid "Block login when the password is breached"
-msgstr ""
+msgstr "جلوگیری از ورود با رمز افشاشده"
 
-#: src/Admin/Settings.php:281
+#: src/Admin/Settings.php:282
 msgid "Enable hardening"
-msgstr ""
+msgstr "فعال‌کردن مقاوم‌سازی"
 
-#: src/Admin/Settings.php:287
+#: src/Admin/Settings.php:288
 msgid "Disable theme/plugin file editor"
-msgstr ""
+msgstr "غیرفعال‌کردن ویرایشگر فایل پوسته و افزونه"
 
-#: src/Admin/Settings.php:293
+#: src/Admin/Settings.php:294
 msgid "Disable XML-RPC"
-msgstr ""
+msgstr "غیرفعال‌کردن XML-RPC"
 
-#: src/Admin/Settings.php:299
+#: src/Admin/Settings.php:300
 msgid "Hide WordPress version"
-msgstr ""
+msgstr "پنهان‌کردن نسخهٔ وردپرس"
 
-#: src/Admin/Settings.php:305
+#: src/Admin/Settings.php:306
 msgid "Block PHP execution in uploads (.htaccess)"
-msgstr ""
+msgstr "جلوگیری از اجرای PHP در پوشهٔ بارگذاری‌ها (.htaccess)"
 
-#: src/Admin/Settings.php:311
+#: src/Admin/Settings.php:312
 msgid "Deny access to sensitive files (.htaccess)"
-msgstr ""
+msgstr "مسدودکردن دسترسی به فایل‌های حساس (.htaccess)"
 
-#: src/Admin/Settings.php:317
+#: src/Admin/Settings.php:318
 msgid "Block user enumeration"
-msgstr ""
+msgstr "جلوگیری از شناسایی نام‌های کاربری"
 
-#: src/Admin/Settings.php:323
+#: src/Admin/Settings.php:324
 msgid "Restrict REST API for anonymous"
-msgstr ""
+msgstr "محدودکردن REST API برای کاربران واردنشده"
 
-#: src/Admin/Settings.php:329
+#: src/Admin/Settings.php:330
 msgid "Send security headers"
-msgstr ""
+msgstr "ارسال سرآیندهای امنیتی"
 
-#: src/Admin/Settings.php:371
 #: src/Admin/Settings.php:372
+#: src/Admin/Settings.php:373
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: src/Admin/Settings.php:408
+#: src/Admin/Settings.php:409
 msgid "PressGuard Settings"
-msgstr ""
+msgstr "تنظیمات پرس‌گارد"
 
-#: src/Admin/Settings.php:410
-#: src/Core/Ssl/Ssl.php:567
+#: src/Admin/Settings.php:411
+#: src/Core/Ssl/Ssl.php:683
 msgid "Settings saved."
 msgstr "تنظیمات ذخیره شد."
 
-#: src/Admin/Settings.php:433
+#: src/Admin/Settings.php:441
 msgid "Save Changes"
 msgstr "ذخیره تغییرات"
 
@@ -611,59 +614,59 @@ msgstr "ویزارد راه‌اندازی"
 #: src/Admin/Wizard.php:70
 #, php-format
 msgid "PressGuard is active. <a href=\"%s\">Run the setup wizard</a> to harden your site in one click."
-msgstr ""
+msgstr "پرس‌گارد فعال است. برای مقاوم‌سازی سایت با یک کلیک، <a href=\"%s\">راهنمای راه‌اندازی را اجرا کنید</a>."
 
 #: src/Admin/Wizard.php:141
 msgid "PressGuard Setup Wizard"
-msgstr ""
+msgstr "راهنمای راه‌اندازی پرس‌گارد"
 
 #: src/Admin/Wizard.php:143
 msgid "Recommended security baseline applied."
-msgstr ""
+msgstr "تنظیمات پایهٔ امنیتی پیشنهادی اعمال شد."
 
 #: src/Admin/Wizard.php:148
 msgid "Current security score"
-msgstr ""
+msgstr "امتیاز فعلی امنیت"
 
 #: src/Admin/Wizard.php:153
 msgid "One-click recommended setup"
-msgstr ""
+msgstr "راه‌اندازی پیشنهادی با یک کلیک"
 
 #: src/Admin/Wizard.php:154
 msgid "This enables:"
-msgstr ""
+msgstr "مواردی که فعال می‌شوند:"
 
 #: src/Admin/Wizard.php:156
 msgid "Hardening: disable file editor & XML-RPC, hide version, block user enumeration, security headers"
-msgstr ""
+msgstr "مقاوم‌سازی: غیرفعال‌کردن ویرایشگر فایل و XML-RPC، پنهان‌کردن نسخه، جلوگیری از شناسایی نام‌های کاربری و ارسال سرآیندهای امنیتی"
 
 #: src/Admin/Wizard.php:157
 msgid "Block PHP execution in uploads + deny access to sensitive files (.htaccess)"
-msgstr ""
+msgstr "جلوگیری از اجرای PHP در بارگذاری‌ها و مسدودکردن دسترسی به فایل‌های حساس (.htaccess)"
 
 #: src/Admin/Wizard.php:158
 msgid "Firewall in blocking mode"
-msgstr ""
+msgstr "فایروال در حالت مسدودسازی"
 
 #: src/Admin/Wizard.php:159
 msgid "Login lockout, generic errors, and two-factor availability"
-msgstr ""
+msgstr "قفل موقت ورود، پیام‌های عمومی خطا و امکان فعال‌سازی ورود دومرحله‌ای"
 
 #: src/Admin/Wizard.php:160
 msgid "Activity logging"
-msgstr ""
+msgstr "ثبت فعالیت‌ها"
 
 #: src/Admin/Wizard.php:162
 msgid "After applying, set up two-factor on your profile and enable the custom login URL under Settings → Login."
-msgstr ""
+msgstr "پس از اعمال تنظیمات، ورود دومرحله‌ای را در نمایهٔ خود راه‌اندازی کنید و از «تنظیمات ← ورود» نشانی سفارشی را فعال کنید."
 
 #: src/Admin/Wizard.php:168
 msgid "Apply recommended settings"
-msgstr ""
+msgstr "اعمال تنظیمات پیشنهادی"
 
 #: src/Admin/Wizard.php:175
 msgid "Dismiss (I’ll configure manually)"
-msgstr ""
+msgstr "رد کردن (خودم تنظیم می‌کنم)"
 
 #: src/Core/Access/Access.php:56
 #: src/Core/Access/Access.php:260
@@ -672,84 +675,85 @@ msgstr "نقش‌ها و دسترسی"
 
 #: src/Core/Access/Access.php:281
 msgid "Roles"
-msgstr ""
+msgstr "نقش‌ها"
 
 #: src/Core/Access/Access.php:282
 msgid "Role"
-msgstr ""
+msgstr "نقش"
 
 #: src/Core/Access/Access.php:282
 msgid "Capabilities"
-msgstr ""
+msgstr "مجوزها"
 
 #: src/Core/Access/Access.php:287
 msgid "Edit capabilities"
-msgstr ""
+msgstr "ویرایش مجوزها"
 
 #: src/Core/Access/Access.php:301
 msgid "Back to roles"
-msgstr ""
+msgstr "بازگشت به نقش‌ها"
 
+#. translators: %s: role slug.
 #: src/Core/Access/Access.php:302
 #, php-format
 msgid "Capabilities — %s"
-msgstr ""
+msgstr "مجوزها — %s"
 
 #: src/Core/Access/Access.php:316
 msgid "Save capabilities"
-msgstr ""
+msgstr "ذخیرهٔ مجوزها"
 
 #: src/Core/Access/Access.php:321
 msgid "Delete this role? Its users move to Subscriber."
-msgstr ""
+msgstr "این نقش حذف شود؟ کاربران آن به نقش مشترک منتقل می‌شوند."
 
 #: src/Core/Access/Access.php:326
 msgid "Delete role"
-msgstr ""
+msgstr "حذف نقش"
 
 #: src/Core/Access/Access.php:337
 msgid "Create custom role"
-msgstr ""
+msgstr "ساخت نقش سفارشی"
 
 #: src/Core/Access/Access.php:343
 msgid "Name"
-msgstr ""
+msgstr "نام"
 
 #: src/Core/Access/Access.php:346
 msgid "Slug"
-msgstr ""
+msgstr "نامک"
 
 #: src/Core/Access/Access.php:349
 msgid "Clone capabilities from"
-msgstr ""
+msgstr "کپی مجوزها از نقش"
 
 #: src/Core/Access/Access.php:351
 msgid "— none —"
-msgstr ""
+msgstr "— هیچ‌کدام —"
 
 #: src/Core/Access/Access.php:357
 msgid "Create role"
-msgstr ""
+msgstr "ساخت نقش"
 
 #: src/Core/Access/Access.php:373
 msgid "Per-plugin access"
-msgstr ""
+msgstr "دسترسی به تفکیک افزونه"
 
 #: src/Core/Access/Access.php:374
 msgid "Choose which roles may see a plugin on the Plugins screen. Leave all unchecked to allow everyone. Administrators always see every plugin."
-msgstr ""
+msgstr "انتخاب کنید کدام نقش‌ها هر افزونه را در صفحهٔ افزونه‌ها ببینند. برای نمایش به همه، هیچ نقشی را انتخاب نکنید. مدیران همیشه همهٔ افزونه‌ها را می‌بینند."
 
 #: src/Core/Access/Access.php:380
 msgid "Plugin"
-msgstr ""
+msgstr "افزونه"
 
 #: src/Core/Access/Access.php:381
 msgid "Allowed roles"
-msgstr ""
+msgstr "نقش‌های مجاز"
 
 #: src/Core/Access/Access.php:398
 msgid "Save plugin access"
-msgstr ""
+msgstr "ذخیرهٔ دسترسی افزونه‌ها"
 
 #: src/Core/Alerts/Alerts.php:172
 msgid "Alerts"
@@ -761,41 +765,41 @@ msgstr "هشدارهای امنیتی"
 
 #: src/Core/Alerts/Alerts.php:218
 msgid "Enable alerts"
-msgstr ""
+msgstr "فعال‌کردن هشدارها"
 
 #: src/Core/Alerts/Alerts.php:219
 msgid "Minimum severity"
-msgstr ""
+msgstr "حداقل شدت"
 
 #: src/Core/Alerts/Alerts.php:233
-#: src/Core/Ssl/Ssl.php:645
+#: src/Core/Ssl/Ssl.php:773
 msgid "Email"
-msgstr ""
+msgstr "ایمیل"
 
 #: src/Core/Alerts/Alerts.php:234
 msgid "Send email to"
-msgstr ""
+msgstr "ارسال ایمیل به"
 
 #: src/Core/Alerts/Alerts.php:237
 msgid "Webhook"
-msgstr ""
+msgstr "وب‌هوک"
 
 #: src/Core/Alerts/Alerts.php:238
 msgid "POST JSON to"
-msgstr ""
+msgstr "ارسال JSON به"
 
 #: src/Core/Alerts/Alerts.php:241
 msgid "Telegram"
-msgstr ""
+msgstr "تلگرام"
 
 #: src/Core/Alerts/Alerts.php:242
 msgid "Bot token / chat ID"
-msgstr ""
+msgstr "توکن ربات / شناسهٔ گفت‌وگو"
 
 #: src/Core/Alerts/Alerts.php:247
 #: src/Core/Compat/Compatibility.php:281
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:331
-#: src/Core/Ssl/Ssl.php:634
+#: src/Core/Ssl/Ssl.php:762
 msgid "Save"
 msgstr "ذخیره"
 
@@ -810,123 +814,123 @@ msgstr "ممیزی"
 
 #: src/Core/Audit/Audit.php:83
 msgid "WordPress core is out of date."
-msgstr ""
+msgstr "هستهٔ وردپرس به‌روز نیست."
 
 #: src/Core/Audit/Audit.php:83
 msgid "Update WordPress from Dashboard → Updates."
-msgstr ""
+msgstr "وردپرس را از «پیشخوان ← به‌روزرسانی‌ها» به‌روز کنید."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:86
 #, php-format
 msgid "%d plugin update(s) available."
-msgstr ""
+msgstr "برای %d افزونه به‌روزرسانی موجود است."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:86
 msgid "Update plugins — outdated plugins are the #1 attack vector."
-msgstr ""
+msgstr "افزونه‌ها را به‌روز کنید؛ افزونه‌های قدیمی از مسیرهای اصلی حمله‌اند."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:89
 #, php-format
 msgid "%d theme update(s) available."
-msgstr ""
+msgstr "برای %d پوسته به‌روزرسانی موجود است."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:89
 msgid "Update your themes."
-msgstr ""
+msgstr "پوسته‌ها را به‌روز کنید."
 
 #: src/Core/Audit/Audit.php:95
 msgid "WP_DEBUG is enabled."
-msgstr ""
+msgstr "WP_DEBUG فعال است."
 
 #: src/Core/Audit/Audit.php:95
 msgid "Disable WP_DEBUG on production sites."
-msgstr ""
+msgstr "WP_DEBUG را در سایت اصلی غیرفعال کنید."
 
 #: src/Core/Audit/Audit.php:100
 msgid "Database uses the default \"wp_\" table prefix."
-msgstr ""
+msgstr "پایگاه داده از پیشوند پیش‌فرض wp_ استفاده می‌کند."
 
 #: src/Core/Audit/Audit.php:100
 msgid "A non-default prefix adds a small layer of obscurity."
-msgstr ""
+msgstr "پیشوند غیرپیش‌فرض حدس‌زدن نام جداول را کمی دشوارتر می‌کند."
 
 #: src/Core/Audit/Audit.php:105
 msgid "A user named \"admin\" exists."
-msgstr ""
+msgstr "کاربری به نام admin وجود دارد."
 
 #: src/Core/Audit/Audit.php:105
 msgid "Create a new admin with a unique name and remove \"admin\"."
-msgstr ""
+msgstr "یک مدیر با نام کاربری یکتا بسازید و کاربر admin را حذف کنید."
 
 #: src/Core/Audit/Audit.php:110
 msgid "The theme/plugin file editor is enabled."
-msgstr ""
+msgstr "ویرایشگر فایل پوسته و افزونه فعال است."
 
 #: src/Core/Audit/Audit.php:110
 msgid "Enable “Disable file editor” in PressGuard → Settings → Hardening."
-msgstr ""
+msgstr "در «پرس‌گارد ← تنظیمات ← مقاوم‌سازی»، گزینهٔ «غیرفعال‌کردن ویرایشگر فایل» را فعال کنید."
 
 #: src/Core/Audit/Audit.php:115
 msgid "XML-RPC is enabled."
-msgstr ""
+msgstr "XML-RPC فعال است."
 
 #: src/Core/Audit/Audit.php:115
 msgid "Disable XML-RPC if you do not use it (Hardening)."
-msgstr ""
+msgstr "اگر از XML-RPC استفاده نمی‌کنید، آن را در تنظیمات مقاوم‌سازی غیرفعال کنید."
 
 #: src/Core/Audit/Audit.php:120
 msgid "The site is not using HTTPS."
-msgstr ""
+msgstr "سایت از HTTPS استفاده نمی‌کند."
 
 #: src/Core/Audit/Audit.php:120
 msgid "Install an SSL certificate and force HTTPS."
-msgstr ""
+msgstr "گواهی SSL نصب کنید و HTTPS را اجباری کنید."
 
 #. translators: %s: filename
 #: src/Core/Audit/Audit.php:126
 #, php-format
 msgid "Exposed file: %s"
-msgstr ""
+msgstr "فایل در معرض دسترسی: %s"
 
 #. translators: %s: filename
 #: src/Core/Audit/Audit.php:126
 msgid "Delete or block access to this file."
-msgstr ""
+msgstr "این فایل را حذف کنید یا دسترسی به آن را ببندید."
 
 #: src/Core/Audit/Audit.php:130
 msgid "A debug.log file is present in wp-content."
-msgstr ""
+msgstr "فایل debug.log در پوشهٔ wp-content وجود دارد."
 
 #: src/Core/Audit/Audit.php:130
 msgid "Remove debug.log or block public access to it."
-msgstr ""
+msgstr "فایل debug.log را حذف کنید یا دسترسی عمومی به آن را ببندید."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:141
 #, php-format
 msgid "%d path(s) have risky permissions."
-msgstr ""
+msgstr "%d مسیر مجوز دسترسی پرخطر دارد."
 
 #. translators: %d: count
 #: src/Core/Audit/Audit.php:141
 msgid "Review PressGuard → Permissions and fix the flagged entries."
-msgstr ""
+msgstr "به «پرس‌گارد ← مجوزهای فایل» بروید و موارد علامت‌خورده را اصلاح کنید."
 
 #: src/Core/Audit/Audit.php:192
 msgid "Low"
-msgstr ""
+msgstr "کم"
 
 #: src/Core/Audit/Audit.php:193
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: src/Core/Audit/Audit.php:194
 msgid "High"
-msgstr ""
+msgstr "زیاد"
 
 #: src/Core/Audit/Audit.php:202
 msgid "Security score"
@@ -934,15 +938,15 @@ msgstr "امتیاز امنیتی"
 
 #: src/Core/Audit/Audit.php:208
 msgid "No issues found. Nicely locked down!"
-msgstr ""
+msgstr "مشکلی پیدا نشد."
 
 #: src/Core/Audit/Audit.php:213
 msgid "Finding"
-msgstr ""
+msgstr "یافته"
 
 #: src/Core/Audit/Audit.php:214
 msgid "How to fix"
-msgstr ""
+msgstr "روش رفع"
 
 #: src/Core/Compat/Compatibility.php:204
 #: src/Core/Compat/Compatibility.php:259
@@ -952,43 +956,43 @@ msgstr "سازگاری"
 
 #: src/Core/Compat/Compatibility.php:232
 msgid "Page cache plugin"
-msgstr ""
+msgstr "افزونهٔ کش صفحه"
 
 #: src/Core/Compat/Compatibility.php:260
 msgid "PressGuard auto-detects these and skips body rule-matching on their legitimate endpoints (IP, rate and geo protection still apply). Toggle an integration off only if you need to."
-msgstr ""
+msgstr "پرس‌گارد این موارد را به‌طور خودکار تشخیص می‌دهد و محتوای درخواست‌های معتبر آن‌ها را با قواعد فایروال تطبیق نمی‌دهد. بررسی IP، نرخ و کشور همچنان انجام می‌شود. فقط در صورت نیاز سازگاری را غیرفعال کنید."
 
 #: src/Core/Compat/Compatibility.php:264
 msgid "Integration"
-msgstr ""
+msgstr "یکپارچه‌سازی"
 
 #: src/Core/Compat/Compatibility.php:264
 msgid "Detected"
-msgstr ""
+msgstr "تشخیص داده شد"
 
 #: src/Core/Compat/Compatibility.php:269
 msgid "Active"
-msgstr ""
+msgstr "فعال"
 
 #: src/Core/Compat/Compatibility.php:272
 msgid "Handled automatically (no cache busting; challenges set DONOTCACHEPAGE)."
-msgstr ""
+msgstr "به‌طور خودکار مدیریت می‌شود؛ کش پاک نمی‌شود و صفحه‌های بررسی مرورگر با DONOTCACHEPAGE علامت‌گذاری می‌شوند."
 
 #: src/Core/Firewall/UnderAttack.php:164
 msgid "Checking your browser…"
-msgstr ""
+msgstr "در حال بررسی مرورگر…"
 
 #: src/Core/Firewall/UnderAttack.php:181
 msgid "Checking your browser before continuing…"
-msgstr ""
+msgstr "لطفاً صبر کنید تا مرورگرتان بررسی شود…"
 
 #: src/Core/Firewall/UnderAttack.php:182
 msgid "Please enable JavaScript to continue."
-msgstr ""
+msgstr "برای ادامه جاوااسکریپت را فعال کنید."
 
 #: src/Core/Hardening/Hardening.php:217
 msgid "REST API access is restricted to authenticated users."
-msgstr ""
+msgstr "دسترسی به REST API فقط برای کاربران واردشده مجاز است."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:98
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:283
@@ -997,23 +1001,23 @@ msgstr "Cloudflare"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:285
 msgid "Connected to Cloudflare."
-msgstr ""
+msgstr "به کلادفلر متصل شد."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:287
 msgid "Free security settings applied."
-msgstr ""
+msgstr "تنظیمات امنیتی طرح رایگان اعمال شد."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:289
 msgid "Cloudflare request failed. Check the API token and its permissions."
-msgstr ""
+msgstr "درخواست کلادفلر ناموفق بود. توکن API و مجوزهایش را بررسی کنید."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:293
 msgid "Connect with a scoped API token (Zone → DNS + Zone Settings edit). Edge protection only applies when your DNS is proxied through Cloudflare (orange cloud)."
-msgstr ""
+msgstr "با توکن API دارای مجوز ویرایش DNS و تنظیمات ناحیه (Zone) متصل شوید. حفاظت کلادفلر تنها با فعال‌بودن پراکسی DNS (ابر نارنجی) اعمال می‌شود."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:299
 msgid "API token"
-msgstr ""
+msgstr "توکن API"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:302
 msgid "Connect"
@@ -1021,39 +1025,39 @@ msgstr "اتصال"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:307
 msgid "Zone"
-msgstr ""
+msgstr "ناحیه"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:311
 msgid "Proxied (orange cloud)"
-msgstr ""
+msgstr "پراکسی فعال (ابر نارنجی)"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:312
 msgid "Yes"
-msgstr ""
+msgstr "بله"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:312
 msgid "No"
-msgstr ""
+msgstr "خیر"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:316
 msgid "DNS is not proxied — settings will apply but edge filtering/Under Attack have no effect until you enable the orange cloud."
-msgstr ""
+msgstr "پراکسی DNS فعال نیست. تنظیمات اعمال می‌شوند، اما پالایش کلادفلر و حالت «تحت حمله» تا زمان فعال‌کردن ابر نارنجی اثری ندارند."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:320
 msgid "Apply free security settings"
-msgstr ""
+msgstr "اعمال تنظیمات امنیتی طرح رایگان"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:321
 msgid "Enable Under Attack"
-msgstr ""
+msgstr "فعال‌کردن حالت «تحت حمله»"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:322
 msgid "Disable Under Attack"
-msgstr ""
+msgstr "غیرفعال‌کردن حالت «تحت حمله»"
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:330
 msgid "Automatically enable Under Attack when PressGuard detects an attack surge (auto-reverts after the window)."
-msgstr ""
+msgstr "هنگام تشخیص جهش حملات، حالت «تحت حمله» را خودکار فعال کن و پس از پایان بازه به حالت عادی برگردان."
 
 #: src/Core/Integrations/Cloudflare/Cloudflare.php:334
 msgid "Disconnect"
@@ -1063,90 +1067,102 @@ msgstr "قطع اتصال"
 #: src/Core/Login/BreachedPassword.php:59
 #, php-format
 msgid "<strong>PressGuard:</strong> your password was found in a known data breach. Please <a href=\"%s\">change it now</a>."
-msgstr ""
+msgstr "<strong>پرس‌گارد:</strong> رمز عبور شما در یک نشت دادهٔ شناخته‌شده پیدا شد. لطفاً <a href=\"%s\">همین حالا آن را عوض کنید</a>."
 
 #: src/Core/Login/BreachedPassword.php:121
 msgid "This password has appeared in a known data breach. Please choose a different one."
-msgstr ""
+msgstr "این رمز در یک نشت دادهٔ شناخته‌شده منتشر شده است. رمز دیگری انتخاب کنید."
 
 #: src/Core/Login/BreachedPassword.php:153
 msgid "Your password appears in a known breach and must be reset before you can sign in."
-msgstr ""
+msgstr "رمز عبور شما در یک نشت شناخته‌شده منتشر شده است. پیش از ورود باید آن را بازنشانی کنید."
 
 #. translators: %d: seconds remaining
-#: src/Core/Login/Lockout.php:78
+#: src/Core/Login/Lockout.php:80
 #, php-format
 msgid "This account is temporarily locked. Try again in %d seconds."
-msgstr ""
+msgstr "این حساب موقتاً قفل شده است. %d ثانیهٔ دیگر دوباره تلاش کنید."
 
 #. translators: %d: seconds remaining
-#: src/Core/Login/Lockout.php:96
+#: src/Core/Login/Lockout.php:98
 #, php-format
 msgid "Too many failed attempts. Try again in %d seconds."
-msgstr ""
+msgstr "تلاش‌های ناموفق زیاد بوده است. %d ثانیهٔ دیگر دوباره تلاش کنید."
 
-#: src/Core/Login/Login.php:92
+#: src/Core/Login/Login.php:111
 msgid "Invalid login details."
 msgstr "اطلاعات ورود نامعتبر است."
 
 #: src/Core/Login/LoginUrl.php:100
 msgid "Page not found."
-msgstr ""
+msgstr "صفحه پیدا نشد."
 
 #: src/Core/Login/LoginUrl.php:101
 msgid "Not Found"
-msgstr ""
+msgstr "پیدا نشد"
 
 #. translators: %d: days remaining
-#: src/Core/Login/TwoFactor.php:146
+#: src/Core/Login/TwoFactor.php:147
 #, php-format
 msgid "Two-factor authentication is required for your role. Please set it up within %d day(s) on your profile."
-msgstr ""
+msgstr "احراز هویت دومرحله‌ای برای نقش شما الزامی است. تا %d روز دیگر آن را در نمایهٔ خود راه‌اندازی کنید."
 
-#: src/Core/Login/TwoFactor.php:149
+#: src/Core/Login/TwoFactor.php:150
 msgid "Two-factor authentication is required. Set it up on your profile to continue."
-msgstr ""
+msgstr "احراز هویت دومرحله‌ای الزامی است. برای ادامه آن را در نمایهٔ خود راه‌اندازی کنید."
 
-#: src/Core/Login/TwoFactor.php:174
+#: src/Core/Login/TwoFactor.php:176
 msgid "<strong>Two-factor code required.</strong> Enter the code from your authenticator app."
-msgstr ""
+msgstr "<strong>کد دومرحله‌ای لازم است.</strong> کد برنامهٔ احراز هویت خود را وارد کنید."
 
-#: src/Core/Login/TwoFactor.php:193
+#: src/Core/Login/TwoFactor.php:195
 msgid "<strong>Invalid two-factor code.</strong> Please try again."
-msgstr ""
+msgstr "<strong>کد دومرحله‌ای نامعتبر است.</strong> دوباره تلاش کنید."
 
-#: src/Core/Login/TwoFactor.php:257
-msgid "Two-factor code (if enabled)"
-msgstr ""
+#: src/Core/Login/TwoFactor.php:288
+msgid "Two-factor code"
+msgstr "کد دومرحله‌ای"
 
-#: src/Core/Login/TwoFactor.php:308
+#: src/Core/Login/TwoFactor.php:358
 msgid "PressGuard — Two-Factor Authentication"
-msgstr ""
+msgstr "پرس‌گارد — احراز هویت دومرحله‌ای"
 
-#: src/Core/Login/TwoFactor.php:311
+#: src/Core/Login/TwoFactor.php:361
 #: src/Core/Permissions/Permissions.php:232
 msgid "Status"
 msgstr "وضعیت"
 
-#: src/Core/Login/TwoFactor.php:317
+#: src/Core/Login/TwoFactor.php:367
+msgid "Save these one-time backup codes somewhere safe. They are shown only once."
+msgstr "این کدهای بازیابی یک‌بارمصرف را در جایی امن نگه دارید. هر مجموعه فقط یک‌بار نمایش داده می‌شود."
+
+#: src/Core/Login/TwoFactor.php:372
+msgid "Generate new backup codes on save (invalidates all previous codes)."
+msgstr "با ذخیرهٔ نمایه کدهای بازیابی جدید بساز (همهٔ کدهای قبلی نامعتبر می‌شوند)."
+
+#: src/Core/Login/TwoFactor.php:377
 msgid "Disable two-factor authentication"
-msgstr ""
-
-#: src/Core/Login/TwoFactor.php:321
-msgid "Scan this key in your authenticator app, then enter a code to confirm."
-msgstr ""
-
-#: src/Core/Login/TwoFactor.php:328
-msgid "Verification code"
-msgstr ""
-
-#: src/Core/Login/TwoFactor.php:334
-msgid "Enable two-factor authentication"
-msgstr ""
+msgstr "غیرفعال‌کردن احراز هویت دومرحله‌ای"
 
 #: src/Core/Login/TwoFactor.php:381
+msgid "Scan this key in your authenticator app, then enter a code to confirm."
+msgstr "این کلید را در برنامهٔ احراز هویت وارد کنید و برای تأیید، کد را وارد کنید."
+
+#: src/Core/Login/TwoFactor.php:388
+msgid "Verification code"
+msgstr "کد تأیید"
+
+#: src/Core/Login/TwoFactor.php:394
+msgid "Enable two-factor authentication"
+msgstr "فعال‌کردن احراز هویت دومرحله‌ای"
+
+#: src/Core/Login/TwoFactor.php:445
 msgid "The two-factor code did not match. 2FA was not enabled."
-msgstr ""
+msgstr "کد دومرحله‌ای مطابقت نداشت. احراز هویت دومرحله‌ای فعال نشد."
+
+#: src/Core/Login/TwoFactor.php:483
+msgid "Backup codes could not be saved. Try generating them again from your profile."
+msgstr "کدهای بازیابی ذخیره نشدند. از نمایهٔ خود دوباره برای ساخت آن‌ها تلاش کنید."
 
 #: src/Core/Permissions/Permissions.php:57
 #: src/Core/Permissions/Permissions.php:211
@@ -1159,56 +1175,57 @@ msgstr "دسترسی‌ها"
 
 #: src/Core/Permissions/Permissions.php:111
 msgid "World-writable."
-msgstr ""
+msgstr "همهٔ کاربران امکان نوشتن دارند."
 
 #: src/Core/Permissions/Permissions.php:114
 msgid "More permissive than recommended."
-msgstr ""
+msgstr "مجوزها بازتر از حد توصیه‌شده‌اند."
 
 #: src/Core/Permissions/Permissions.php:122
 msgid "Accessible to other users (should be 600–640)."
-msgstr ""
+msgstr "کاربران دیگر دسترسی دارند (مجوز باید ۶۰۰ تا ۶۴۰ باشد)."
 
 #: src/Core/Permissions/Permissions.php:212
 msgid "Recommended: directories 755, files 644, wp-config.php 640. Fixes use PHP chmod and are only offered for risky entries."
-msgstr ""
+msgstr "مجوزهای پیشنهادی: پوشه‌ها ۷۵۵، فایل‌ها ۶۴۴ و wp-config.php برابر ۶۴۰. اصلاح با chmod در PHP انجام می‌شود و فقط برای موارد پرخطر در دسترس است."
 
 #: src/Core/Permissions/Permissions.php:219
 msgid "Permission updated."
-msgstr ""
+msgstr "مجوز دسترسی به‌روز شد."
 
 #: src/Core/Permissions/Permissions.php:220
 msgid "Cannot change this permission on this host — fix it manually via your host/SFTP."
-msgstr ""
+msgstr "تغییر این مجوز روی این میزبان ممکن نیست. از پنل میزبان یا SFTP آن را دستی اصلاح کنید."
 
 #: src/Core/Permissions/Permissions.php:221
 msgid "No change made."
-msgstr ""
+msgstr "تغییری انجام نشد."
 
 #: src/Core/Permissions/Permissions.php:229
 msgid "Path"
-msgstr ""
+msgstr "مسیر"
 
 #: src/Core/Permissions/Permissions.php:230
 msgid "Current"
-msgstr ""
+msgstr "فعلی"
 
 #: src/Core/Permissions/Permissions.php:231
 msgid "Recommended"
-msgstr ""
+msgstr "پیشنهادی"
 
 #: src/Core/Permissions/Permissions.php:245
 msgid "OK"
-msgstr ""
+msgstr "مناسب"
 
 #: src/Core/Permissions/Permissions.php:255
 msgid "Change this permission? You can revert via your host if needed."
-msgstr ""
+msgstr "این مجوز تغییر کند؟ در صورت نیاز می‌توانید آن را از طریق میزبان برگردانید."
 
+#. translators: %o: recommended file permission in octal.
 #: src/Core/Permissions/Permissions.php:256
 #, php-format
 msgid "Fix to %o"
-msgstr ""
+msgstr "تغییر به %o"
 
 #: src/Core/Scanner/Scanner.php:102
 msgid "Scan"
@@ -1216,228 +1233,425 @@ msgstr "اسکن"
 
 #: src/Core/Scanner/Scanner.php:195
 msgid "Scanning…"
-msgstr ""
+msgstr "در حال اسکن…"
 
 #: src/Core/Scanner/Scanner.php:196
 msgid "Scan complete."
-msgstr ""
+msgstr "اسکن کامل شد."
 
-#: src/Core/Scanner/Scanner.php:197
+#. translators: 1: number of scanned files, 2: total number of files.
+#: src/Core/Scanner/Scanner.php:198
 #, php-format
 msgid "%1$d / %2$d files"
-msgstr ""
+msgstr "%1$d از %2$d فایل"
 
-#: src/Core/Scanner/Scanner.php:492
+#: src/Core/Scanner/Scanner.php:199
+msgid "The scan could not obtain a database lock. Try again later."
+msgstr "اسکن نتوانست قفل پایگاه داده را بگیرد. بعداً دوباره تلاش کنید."
+
+#: src/Core/Scanner/Scanner.php:554
 msgid "Core file missing."
-msgstr ""
+msgstr "فایل هسته وجود ندارد."
 
-#: src/Core/Scanner/Scanner.php:499
+#: src/Core/Scanner/Scanner.php:561
 msgid "Core file does not match the official checksum."
-msgstr ""
+msgstr "مقدار چک‌سام فایل هسته با مقدار رسمی مطابقت ندارد."
 
-#: src/Core/Scanner/Scanner.php:620
+#: src/Core/Scanner/Scanner.php:677
 msgid "Permanently delete this file?"
-msgstr ""
+msgstr "این فایل برای همیشه حذف شود؟"
 
-#: src/Core/Scanner/Scanner.php:621
+#: src/Core/Scanner/Scanner.php:678
 msgid "Move this file to quarantine (web-inaccessible)?"
-msgstr ""
+msgstr "این فایل به قرنطینه منتقل شود (بدون دسترسی از وب)؟"
 
-#: src/Core/Scanner/Scanner.php:655
+#: src/Core/Scanner/Scanner.php:704
+msgid "Malware"
+msgstr "بدافزار"
+
+#: src/Core/Scanner/Scanner.php:706
+msgid "Missing core file"
+msgstr "فایل مفقود هسته"
+
+#: src/Core/Scanner/Scanner.php:707
+msgid "Modified core file"
+msgstr "فایل تغییریافتهٔ هسته"
+
+#: src/Core/Scanner/Scanner.php:718
 msgid "Malware &amp; Integrity Scan"
-msgstr ""
+msgstr "اسکن بدافزار و یکپارچگی فایل‌ها"
 
-#: src/Core/Scanner/Scanner.php:656
+#: src/Core/Scanner/Scanner.php:719
 msgid "Scans every file (including all .htaccess files) and verifies WordPress core. The scan continues on the server even if you close this tab."
-msgstr ""
+msgstr "فایل‌ها (از جمله .htaccess) اسکن و هستهٔ وردپرس بررسی می‌شود. با بستن این زبانه، اسکن روی سرور ادامه پیدا می‌کند."
 
-#: src/Core/Scanner/Scanner.php:660
+#: src/Core/Scanner/Scanner.php:723
 msgid "Run scan now"
 msgstr "اکنون اسکن کن"
 
 #. translators: 1: files scanned, 2: findings, 3: seconds
-#: src/Core/Scanner/Scanner.php:674
+#: src/Core/Scanner/Scanner.php:737
 #, php-format
 msgid "Scanned %1$d files — %2$d findings%3$s."
-msgstr ""
+msgstr "%1$d فایل اسکن شد — %2$d یافته%3$s."
 
-#: src/Core/Scanner/Scanner.php:708
+#: src/Core/Scanner/Scanner.php:760
+msgid "File deleted."
+msgstr "فایل حذف شد."
+
+#: src/Core/Scanner/Scanner.php:761
+msgid "File moved to quarantine."
+msgstr "فایل به قرنطینه منتقل شد."
+
+#: src/Core/Scanner/Scanner.php:764
+msgid "No file change was made."
+msgstr "هیچ فایلی تغییر نکرد."
+
+#: src/Core/Scanner/Scanner.php:775
 msgid "Scan report"
 msgstr "گزارش اسکن"
 
-#: src/Core/Scanner/Scanner.php:711
+#: src/Core/Scanner/Scanner.php:777
+msgid "The scan stopped because its queue or report could not be read or written. Check that the uploads directory is writable, then start a new scan."
+msgstr "اسکن متوقف شد چون خواندن یا نوشتن صف یا گزارش ممکن نبود. مجوز نوشتن در پوشهٔ بارگذاری‌ها را بررسی کنید و اسکن جدیدی شروع کنید."
+
+#: src/Core/Scanner/Scanner.php:779
+msgid "WordPress core integrity was not verified because the official checksums could not be retrieved."
+msgstr "یکپارچگی هستهٔ وردپرس بررسی نشد، چون دریافت چک‌سام‌های رسمی ممکن نبود."
+
+#: src/Core/Scanner/Scanner.php:783
 msgid "Modified core files detected. Reinstall WordPress core to restore the originals:"
-msgstr ""
+msgstr "فایل‌های تغییریافتهٔ هسته پیدا شدند. برای بازگرداندن فایل‌های اصلی، هستهٔ وردپرس را دوباره نصب کنید:"
 
-#: src/Core/Scanner/Scanner.php:712
+#: src/Core/Scanner/Scanner.php:784
 msgid "Reinstall core"
-msgstr ""
+msgstr "نصب دوبارهٔ هسته"
 
-#: src/Core/Scanner/Scanner.php:716
-msgid "No threats found."
-msgstr "هیچ تهدیدی یافت نشد."
+#: src/Core/Scanner/Scanner.php:789
+msgid "No threats found in the checks that ran."
+msgstr "در بررسی‌هایی که انجام شد، تهدیدی پیدا نشد."
 
-#: src/Core/Scanner/Scanner.php:721
-#: src/Core/Ssl/Ssl.php:581
+#: src/Core/Scanner/Scanner.php:795
+#: src/Core/Ssl/Ssl.php:697
 msgid "Type"
 msgstr "نوع"
 
-#: src/Core/Scanner/Scanner.php:722
+#: src/Core/Scanner/Scanner.php:796
 msgid "File"
 msgstr "فایل"
 
-#: src/Core/Scanner/Scanner.php:723
+#: src/Core/Scanner/Scanner.php:797
 msgid "Detail"
-msgstr ""
+msgstr "جزئیات"
 
-#: src/Core/Scanner/Scanner.php:724
+#: src/Core/Scanner/Scanner.php:798
 msgid "Action"
 msgstr "اقدام"
 
-#: src/Core/Scanner/Scanner.php:736
+#: src/Core/Scanner/Scanner.php:810
 msgid "Quarantine"
 msgstr "قرنطینه"
 
-#: src/Core/Scanner/Scanner.php:737
+#: src/Core/Scanner/Scanner.php:811
 msgid "Delete"
 msgstr "حذف"
 
-#: src/Core/Scanner/Scanner.php:745
+#. translators: %d: total number of findings.
+#: src/Core/Scanner/Scanner.php:819
 #, php-format
 msgid "Showing first 1000 of %d findings."
-msgstr ""
+msgstr "نمایش ۱۰۰۰ مورد اول از %d یافته."
 
-#: src/Core/Ssl/Ssl.php:157
+#: src/Core/Ssl/Acme.php:153
+msgid "Invalid ACME directory response."
+msgstr "پاسخ فهرست خدمات ACME نامعتبر است."
+
+#: src/Core/Ssl/Acme.php:166
+msgid "Failed to get ACME nonce."
+msgstr "دریافت مقدار یک‌بارمصرف (nonce) از ACME ناموفق بود."
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:217
+#, php-format
+msgid "ACME request failed: %s"
+msgstr "درخواست ACME ناموفق بود: %s"
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:240
+#, php-format
+msgid "ACME GET failed: %s"
+msgstr "درخواست GET به ACME ناموفق بود: %s"
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:263
+#, php-format
+msgid "ACME account registration failed: %s"
+msgstr "ثبت حساب ACME ناموفق بود: %s"
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:285
+#, php-format
+msgid "ACME new order failed: %s"
+msgstr "ثبت سفارش جدید ACME ناموفق بود: %s"
+
+#: src/Core/Ssl/Acme.php:362
+msgid "Failed to generate CSR."
+msgstr "ساخت درخواست امضای گواهی (CSR) ناموفق بود."
+
+#. translators: %s: error details.
+#: src/Core/Ssl/Acme.php:383
+#, php-format
+msgid "ACME finalize failed: %s"
+msgstr "نهایی‌کردن سفارش ACME ناموفق بود: %s"
+
+#: src/Core/Ssl/Acme.php:396
+msgid "ACME order became invalid."
+msgstr "سفارش ACME نامعتبر شد."
+
+#: src/Core/Ssl/Acme.php:401
+msgid "Certificate was not issued in time."
+msgstr "گواهی در مهلت تعیین‌شده صادر نشد."
+
+#. translators: %s: domain.
+#: src/Core/Ssl/CloudflareDns.php:55
+#, php-format
+msgid "Cloudflare zone not found for %s"
+msgstr "ناحیهٔ کلادفلر برای %s پیدا نشد."
+
+#: src/Core/Ssl/CloudflareDns.php:77
+msgid "Cloudflare TXT create failed."
+msgstr "ساخت رکورد TXT در کلادفلر ناموفق بود."
+
+#. translators: %s: error details.
+#: src/Core/Ssl/CloudflareDns.php:139
+#, php-format
+msgid "Cloudflare API error: %s"
+msgstr "خطای API کلادفلر: %s"
+
+#: src/Core/Ssl/Ssl.php:159
 msgid "SSL"
 msgstr "SSL"
 
-#: src/Core/Ssl/Ssl.php:562
-msgid "SSL / HTTPS"
-msgstr ""
+#: src/Core/Ssl/Ssl.php:241
+#: src/Core/Ssl/Ssl.php:340
+msgid "Domains and email are required."
+msgstr "واردکردن دامنه‌ها و ایمیل الزامی است."
 
-#: src/Core/Ssl/Ssl.php:565
+#: src/Core/Ssl/Ssl.php:247
+#: src/Core/Ssl/Ssl.php:349
+msgid "OpenSSL is not available on this host."
+msgstr "OpenSSL روی این میزبان در دسترس نیست."
+
+#. translators: 1: validation status, 2: domain.
+#: src/Core/Ssl/Ssl.php:277
+#, php-format
+msgid "Challenge failed (%1$s) for %2$s."
+msgstr "اعتبارسنجی %2$s ناموفق بود (وضعیت: %1$s)."
+
+#. translators: %s: list of domains.
+#: src/Core/Ssl/Ssl.php:295
+#, php-format
+msgid "Certificate issued for %s."
+msgstr "گواهی برای %s صادر شد."
+
+#: src/Core/Ssl/Ssl.php:301
+msgid "Certificate issued. Install it or follow the guidance below."
+msgstr "گواهی صادر شد. آن را نصب کنید یا راهنمای زیر را دنبال کنید."
+
+#: src/Core/Ssl/Ssl.php:372
+msgid "No DNS-01 challenge offered."
+msgstr "روش اعتبارسنجی DNS-01 ارائه نشد."
+
+#: src/Core/Ssl/Ssl.php:400
+msgid "Add the TXT records below, then click Continue."
+msgstr "رکوردهای TXT زیر را اضافه کنید، سپس «ادامه» را بزنید."
+
+#: src/Core/Ssl/Ssl.php:422
+msgid "No pending certificate request."
+msgstr "درخواست گواهیِ در انتظار وجود ندارد."
+
+#. translators: %s: domain.
+#: src/Core/Ssl/Ssl.php:438
+#, php-format
+msgid "DNS validation failed for %s. Check the TXT record."
+msgstr "اعتبارسنجی DNS برای %s ناموفق بود. رکورد TXT را بررسی کنید."
+
+#. translators: %s: list of domains.
+#: src/Core/Ssl/Ssl.php:458
+#, php-format
+msgid "Certificate issued via manual DNS for %s."
+msgstr "گواهی برای %s از طریق DNS دستی صادر شد."
+
+#: src/Core/Ssl/Ssl.php:464
+#: src/Core/Ssl/Ssl.php:681
 msgid "Certificate issued."
-msgstr ""
+msgstr "گواهی صادر شد."
 
-#: src/Core/Ssl/Ssl.php:569
-msgid "Add the DNS TXT record(s) below at your DNS/CDN provider, wait a minute for propagation, then click Continue."
-msgstr ""
+#. translators: %s: ACME challenge type.
+#: src/Core/Ssl/Ssl.php:492
+#, php-format
+msgid "No %s challenge offered."
+msgstr "روش اعتبارسنجی %s ارائه نشد."
 
-#: src/Core/Ssl/Ssl.php:578
-msgid "Pending DNS-01 — add these TXT records"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:582
-msgid "Name / Host"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:583
-msgid "Value"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:600
-msgid "I added the records — Continue"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:606
-msgid "Cancel"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:613
-msgid "Connection"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:614
-msgid "HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:614
-msgid "Not secure"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:618
-msgid "Certificate expires"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:624
-msgid "HTTPS enforcement"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:630
-msgid "Force HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:630
-msgid "Redirect all traffic to HTTPS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:631
-msgid "Fix mixed content"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:631
-msgid "Rewrite insecure site URLs on the front end"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:632
-msgid "HSTS"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:632
-msgid "Send Strict-Transport-Security (only over HTTPS)"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:637
-msgid "Issue a free Let’s Encrypt certificate"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:638
-msgid "Obtains a certificate via ACME. HTTP-01 works for normal domains; DNS-01 (Cloudflare) is for wildcards or when HTTP-01 is blocked. Installing the cert into the web server depends on your host — where we can’t install it, the cert and key are stored for manual installation."
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:644
-msgid "Domains"
-msgstr ""
-
-#: src/Core/Ssl/Ssl.php:646
-msgid "Method"
-msgstr ""
+#: src/Core/Ssl/Ssl.php:504
+msgid "DNS-01 requires a Cloudflare API token."
+msgstr "روش DNS-01 به توکن API کلادفلر نیاز دارد."
 
 #: src/Core/Ssl/Ssl.php:651
-msgid "HTTP-01 for a normal domain; DNS-01 for wildcards or behind a CDN."
-msgstr ""
+msgid "PressGuard: Your certificate needs manual DNS renewal. Request a new certificate and publish the new TXT records."
+msgstr "پرس‌گارد: گواهی شما به تمدید دستی از طریق DNS نیاز دارد. گواهی جدیدی درخواست کنید و رکوردهای TXT جدید را منتشر کنید."
 
 #: src/Core/Ssl/Ssl.php:653
+msgid "Open SSL settings"
+msgstr "بازکردن تنظیمات SSL"
+
+#: src/Core/Ssl/Ssl.php:672
+msgid "Certificate issued successfully."
+msgstr "گواهی با موفقیت صادر شد."
+
+#: src/Core/Ssl/Ssl.php:673
+msgid "Automatic renewal failed."
+msgstr "تمدید خودکار ناموفق بود."
+
+#: src/Core/Ssl/Ssl.php:674
+msgid "Manual DNS renewal is due."
+msgstr "موعد تمدید دستی از طریق DNS رسیده است."
+
+#: src/Core/Ssl/Ssl.php:678
+msgid "SSL / HTTPS"
+msgstr "SSL / HTTPS"
+
+#: src/Core/Ssl/Ssl.php:685
+msgid "Add the DNS TXT record(s) below at your DNS/CDN provider, wait a minute for propagation, then click Continue."
+msgstr "رکوردهای TXT زیر را در ارائه‌دهندهٔ DNS یا CDN ثبت کنید. یک دقیقه صبر کنید تا منتشر شوند، سپس «ادامه» را بزنید."
+
+#: src/Core/Ssl/Ssl.php:694
+msgid "Pending DNS-01 — add these TXT records"
+msgstr "DNS-01 در انتظار تأیید — رکوردهای TXT زیر را اضافه کنید"
+
+#: src/Core/Ssl/Ssl.php:698
+msgid "Name / Host"
+msgstr "نام / میزبان"
+
+#: src/Core/Ssl/Ssl.php:699
+msgid "Value"
+msgstr "مقدار"
+
+#: src/Core/Ssl/Ssl.php:716
+msgid "I added the records — Continue"
+msgstr "رکوردها را اضافه کردم — ادامه"
+
+#: src/Core/Ssl/Ssl.php:722
+msgid "Cancel"
+msgstr "لغو"
+
+#: src/Core/Ssl/Ssl.php:729
+msgid "Connection"
+msgstr "اتصال"
+
+#: src/Core/Ssl/Ssl.php:730
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#: src/Core/Ssl/Ssl.php:730
+msgid "Not secure"
+msgstr "ناامن"
+
+#: src/Core/Ssl/Ssl.php:734
+msgid "Certificate expires"
+msgstr "انقضای گواهی"
+
+#: src/Core/Ssl/Ssl.php:740
+msgid "Manual DNS-01 does not renew automatically. Each renewal requires publishing new TXT records."
+msgstr "گواهی DNS-01 دستی خودکار تمدید نمی‌شود. برای هر تمدید باید رکوردهای TXT تازه منتشر کنید."
+
+#: src/Core/Ssl/Ssl.php:743
+msgid "Latest certificate status:"
+msgstr "آخرین وضعیت گواهی:"
+
+#: src/Core/Ssl/Ssl.php:752
+msgid "HTTPS enforcement"
+msgstr "الزام HTTPS"
+
+#: src/Core/Ssl/Ssl.php:758
+msgid "Force HTTPS"
+msgstr "اجباری‌کردن HTTPS"
+
+#: src/Core/Ssl/Ssl.php:758
+msgid "Redirect all traffic to HTTPS"
+msgstr "هدایت تمام ترافیک به HTTPS"
+
+#: src/Core/Ssl/Ssl.php:759
+msgid "Fix mixed content"
+msgstr "اصلاح محتوای ترکیبی"
+
+#: src/Core/Ssl/Ssl.php:759
+msgid "Rewrite insecure site URLs on the front end"
+msgstr "بازنویسی نشانی‌های ناامن در صفحات سایت"
+
+#: src/Core/Ssl/Ssl.php:760
+msgid "HSTS"
+msgstr "HSTS"
+
+#: src/Core/Ssl/Ssl.php:760
+msgid "Send Strict-Transport-Security (only over HTTPS)"
+msgstr "ارسال سرآیند Strict-Transport-Security (فقط روی HTTPS)"
+
+#: src/Core/Ssl/Ssl.php:765
+msgid "Issue a free Let’s Encrypt certificate"
+msgstr "صدور گواهی رایگان Let’s Encrypt"
+
+#: src/Core/Ssl/Ssl.php:766
+msgid "Obtains a certificate via ACME. HTTP-01 works for normal domains; DNS-01 (Cloudflare) is for wildcards or when HTTP-01 is blocked. Installing the cert into the web server depends on your host — where we can’t install it, the cert and key are stored for manual installation."
+msgstr "گواهی از طریق ACME صادر می‌شود. HTTP-01 برای دامنه‌های معمولی و DNS-01 برای گواهی‌های وایلدکارد یا زمانی است که HTTP-01 در دسترس نیست. نصب گواهی به میزبان بستگی دارد؛ در صورت نیاز، گواهی و کلید برای نصب دستی ذخیره می‌شوند."
+
+#: src/Core/Ssl/Ssl.php:772
+msgid "Domains"
+msgstr "دامنه‌ها"
+
+#: src/Core/Ssl/Ssl.php:774
+msgid "Method"
+msgstr "روش"
+
+#: src/Core/Ssl/Ssl.php:777
+msgid "DNS-01 (wildcard / any CDN)"
+msgstr "DNS-01 (وایلدکارد یا هر CDN)"
+
+#: src/Core/Ssl/Ssl.php:779
+msgid "HTTP-01 for a normal domain; DNS-01 for wildcards or behind a CDN."
+msgstr "HTTP-01 برای دامنهٔ معمولی؛ DNS-01 برای وایلدکارد یا هنگام استفاده از CDN."
+
+#: src/Core/Ssl/Ssl.php:781
 msgid "DNS-01 provider"
-msgstr ""
+msgstr "ارائه‌دهندهٔ DNS-01"
 
-#: src/Core/Ssl/Ssl.php:655
+#: src/Core/Ssl/Ssl.php:783
 msgid "Manual (any provider — add TXT yourself)"
-msgstr ""
+msgstr "دستی (هر ارائه‌دهنده؛ رکورد TXT را خودتان اضافه کنید)"
 
-#: src/Core/Ssl/Ssl.php:656
+#: src/Core/Ssl/Ssl.php:784
 msgid "Cloudflare (automatic)"
-msgstr ""
+msgstr "کلادفلر (خودکار)"
 
-#: src/Core/Ssl/Ssl.php:659
+#: src/Core/Ssl/Ssl.php:787
 msgid "Cloudflare API token"
-msgstr ""
+msgstr "توکن API کلادفلر"
 
-#: src/Core/Ssl/Ssl.php:659
+#: src/Core/Ssl/Ssl.php:787
 msgid "Only for the Cloudflare automatic provider."
-msgstr ""
+msgstr "فقط برای روش خودکار کلادفلر."
 
-#: src/Core/Ssl/Ssl.php:660
+#: src/Core/Ssl/Ssl.php:788
 msgid "Staging"
-msgstr ""
+msgstr "محیط آزمایشی"
 
-#: src/Core/Ssl/Ssl.php:660
+#: src/Core/Ssl/Ssl.php:788
 msgid "Use the Let’s Encrypt staging environment (for testing)"
-msgstr ""
+msgstr "استفاده از محیط آزمایشی Let’s Encrypt برای تست"
 
-#: src/Core/Ssl/Ssl.php:662
+#: src/Core/Ssl/Ssl.php:790
 msgid "Request certificate"
-msgstr ""
+msgstr "درخواست گواهی"
 
 #: src/Core/Traffic/LiveTraffic.php:64
 #: src/Core/Traffic/LiveTraffic.php:114
@@ -1448,4 +1662,4 @@ msgstr "ترافیک زنده"
 #: src/Core/Traffic/LiveTraffic.php:120
 #, php-format
 msgid "Request logging is off. Enable it under <a href=\"%s\">Settings → General</a> to record traffic here."
-msgstr ""
+msgstr "ثبت درخواست‌ها خاموش است. برای ثبت ترافیک در این صفحه، آن را در <a href=\"%s\">تنظیمات ← عمومی</a> فعال کنید."

@@ -25,8 +25,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Ssl implements Module {
 
-	const ADMIN_SLUG = 'pressguard-ssl';
-	const CRON_HOOK  = 'pressguard_ssl_renew';
+	const ADMIN_SLUG     = 'pressguard-ssl';
+	const CRON_HOOK      = 'pressguard_ssl_renew';
+	const RENEWAL_OPTION = 'pressguard_ssl_renewal_status';
 
 	/**
 	 * Plugin container.
@@ -73,6 +74,7 @@ final class Ssl implements Module {
 		add_action( 'pressguard_admin_menu', array( $this, 'menu' ), 10, 2 );
 		add_action( 'admin_post_pressguard_ssl', array( $this, 'handle' ) );
 		add_action( self::CRON_HOOK, array( $this, 'maybe_renew' ) );
+		add_action( 'admin_notices', array( $this, 'manual_renewal_notice' ) );
 	}
 
 	// ---- Universal layer --------------------------------------------------
@@ -197,6 +199,10 @@ final class Ssl implements Module {
 			} else {
 				$result = $this->issue( $domains, $email, $method, $staging );
 				$notice = $result['ok'] ? 'issued' : 'error:' . rawurlencode( $result['message'] );
+				if ( $result['ok'] ) {
+					$this->save_renewal_profile( $domains, $email, $method, $provider, $staging );
+					$this->record_renewal( 'issued' );
+				}
 				if ( $result['ok'] && ! wp_next_scheduled( self::CRON_HOOK ) ) {
 					wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', self::CRON_HOOK );
 				}
@@ -204,6 +210,9 @@ final class Ssl implements Module {
 		} elseif ( 'continue_manual' === $do ) {
 			$result = $this->finish_manual_dns();
 			$notice = $result['ok'] ? 'issued' : 'error:' . rawurlencode( $result['message'] );
+			if ( $result['ok'] ) {
+				$this->record_renewal( 'issued' );
+			}
 			if ( $result['ok'] && ! wp_next_scheduled( self::CRON_HOOK ) ) {
 				wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', self::CRON_HOOK );
 			}
@@ -229,13 +238,13 @@ final class Ssl implements Module {
 		if ( empty( $domains ) || '' === $email ) {
 			return array(
 				'ok'      => false,
-				'message' => 'Domains and email are required.',
+				'message' => __( 'Domains and email are required.', 'pressguard' ),
 			);
 		}
 		if ( ! function_exists( 'openssl_pkey_new' ) ) {
 			return array(
 				'ok'      => false,
-				'message' => 'OpenSSL is not available on this host.',
+				'message' => __( 'OpenSSL is not available on this host.', 'pressguard' ),
 			);
 		}
 
@@ -244,29 +253,28 @@ final class Ssl implements Module {
 			? 'https://acme-staging-v02.api.letsencrypt.org/directory'
 			: 'https://acme-v02.api.letsencrypt.org/directory';
 
-		// Load or create the account key.
-		$account_key = Crypto::decrypt( (string) $config->get( 'ssl.acme.account_key', '' ) );
-		if ( '' === $account_key ) {
-			$account_key = Acme::generate_rsa_key();
-			$config->set( 'ssl.acme.account_key', Crypto::encrypt( $account_key ) );
-		}
-
 		try {
-			$acme = new Acme( $account_key, $dir );
+			$acme = new Acme( $this->account_key(), $dir );
 			$acme->register_account( $email );
 			$ordered = $acme->new_order( $domains );
 			$order   = $ordered['order'];
 
-			$cf_cleanup = array();
 			foreach ( (array) $order['authorizations'] as $authz_url ) {
 				$authz = $acme->get_authorization( $authz_url );
-				$this->solve_challenge( $acme, $authz, $method, $cf_cleanup );
-				$status = $acme->poll_authorization( $authz_url );
-				if ( 'valid' !== $status ) {
+				if ( 'valid' === ( $authz['status'] ?? '' ) ) {
+					continue;
+				}
+				$cf_cleanup = array();
+				try {
+					$this->solve_challenge( $acme, $authz, $method, $cf_cleanup );
+					$status = $acme->poll_authorization( $authz_url );
+				} finally {
 					$this->cleanup( $method, $authz, $cf_cleanup );
+				}
+				if ( 'valid' !== $status ) {
 					return array(
 						'ok'      => false,
-						'message' => 'Challenge failed (' . $status . ') for ' . ( $authz['identifier']['value'] ?? '' ),
+						'message' => sprintf( /* translators: 1: validation status, 2: domain. */ __( 'Challenge failed (%1$s) for %2$s.', 'pressguard' ), $status, $authz['identifier']['value'] ?? '' ),
 					);
 				}
 			}
@@ -284,13 +292,13 @@ final class Ssl implements Module {
 				'cert_issued',
 				array(
 					'severity' => 2,
-					'message'  => 'Certificate issued for ' . implode( ', ', $domains ),
+					'message'  => sprintf( /* translators: %s: list of domains. */ __( 'Certificate issued for %s.', 'pressguard' ), implode( ', ', $domains ) ),
 				)
 			);
 
 			return array(
 				'ok'      => true,
-				'message' => 'Certificate issued. Install it or follow the guidance below.',
+				'message' => __( 'Certificate issued. Install it or follow the guidance below.', 'pressguard' ),
 			);
 		} catch ( \Throwable $e ) {
 			return array(
@@ -298,6 +306,21 @@ final class Ssl implements Module {
 				'message' => $e->getMessage(),
 			);
 		}
+	}
+
+	/**
+	 * Load or create the ACME account key.
+	 *
+	 * @return string Account key in PEM format.
+	 */
+	private function account_key() {
+		$config = $this->plugin->config();
+		$key    = Crypto::decrypt( (string) $config->get( 'ssl.acme.account_key', '' ) );
+		if ( '' === $key ) {
+			$key = Acme::generate_rsa_key();
+			$config->set( 'ssl.acme.account_key', Crypto::encrypt( $key ) );
+		}
+		return $key;
 	}
 
 	/**
@@ -314,20 +337,21 @@ final class Ssl implements Module {
 		if ( empty( $domains ) || '' === $email ) {
 			return array(
 				'ok'      => false,
-				'message' => 'Domains and email are required.',
+				'message' => __( 'Domains and email are required.', 'pressguard' ),
 			);
 		}
 		$config = $this->plugin->config();
 		$dir    = $staging ? 'https://acme-staging-v02.api.letsencrypt.org/directory' : 'https://acme-v02.api.letsencrypt.org/directory';
 
-		$account_key = Crypto::decrypt( (string) $config->get( 'ssl.acme.account_key', '' ) );
-		if ( '' === $account_key ) {
-			$account_key = Acme::generate_rsa_key();
-			$config->set( 'ssl.acme.account_key', Crypto::encrypt( $account_key ) );
+		if ( ! function_exists( 'openssl_pkey_new' ) ) {
+			return array(
+				'ok'      => false,
+				'message' => __( 'OpenSSL is not available on this host.', 'pressguard' ),
+			);
 		}
 
 		try {
-			$acme = new Acme( $account_key, $dir );
+			$acme = new Acme( $this->account_key(), $dir );
 			$acme->register_account( $email );
 			$ordered = $acme->new_order( $domains );
 			$order   = $ordered['order'];
@@ -345,7 +369,7 @@ final class Ssl implements Module {
 				if ( ! $chal ) {
 					return array(
 						'ok'      => false,
-						'message' => 'No DNS-01 challenge offered.',
+						'message' => __( 'No DNS-01 challenge offered.', 'pressguard' ),
 					);
 				}
 				$domain    = $authz['identifier']['value'] ?? '';
@@ -365,6 +389,7 @@ final class Ssl implements Module {
 					'order'   => $order,
 					'domains' => array_values( $domains ),
 					'email'   => $email,
+					'staging' => $staging,
 					'records' => $records,
 					'created' => time(),
 				)
@@ -372,7 +397,7 @@ final class Ssl implements Module {
 
 			return array(
 				'ok'      => true,
-				'message' => 'Add the TXT records below, then click Continue.',
+				'message' => __( 'Add the TXT records below, then click Continue.', 'pressguard' ),
 			);
 		} catch ( \Throwable $e ) {
 			return array(
@@ -394,7 +419,7 @@ final class Ssl implements Module {
 		if ( empty( $pending['records'] ) ) {
 			return array(
 				'ok'      => false,
-				'message' => 'No pending certificate request.',
+				'message' => __( 'No pending certificate request.', 'pressguard' ),
 			);
 		}
 
@@ -410,7 +435,7 @@ final class Ssl implements Module {
 				if ( 'valid' !== $acme->poll_authorization( $rec['authz_url'] ) ) {
 					return array(
 						'ok'      => false,
-						'message' => 'DNS validation failed for ' . $rec['domain'] . '. Check the TXT record.',
+						'message' => sprintf( /* translators: %s: domain. */ __( 'DNS validation failed for %s. Check the TXT record.', 'pressguard' ), $rec['domain'] ),
 					);
 				}
 			}
@@ -422,6 +447,7 @@ final class Ssl implements Module {
 			$config->set( 'ssl.cert.chain', $chain );
 			$config->set( 'ssl.cert.issued', time() );
 			$config->set( 'ssl.cert.expires', $this->cert_expiry( $chain ) );
+			$this->save_renewal_profile( $pending['domains'], $pending['email'], 'dns-01', 'manual', (bool) ( $pending['staging'] ?? ( false !== strpos( $pending['dir'], 'acme-staging-' ) ) ) );
 			$config->set( 'ssl.pending', array() );
 
 			$this->plugin->logger()->log(
@@ -429,13 +455,13 @@ final class Ssl implements Module {
 				'cert_issued',
 				array(
 					'severity' => 2,
-					'message'  => 'Certificate issued (manual DNS) for ' . implode( ', ', $pending['domains'] ),
+					'message'  => sprintf( /* translators: %s: list of domains. */ __( 'Certificate issued via manual DNS for %s.', 'pressguard' ), implode( ', ', $pending['domains'] ) ),
 				)
 			);
 
 			return array(
 				'ok'      => true,
-				'message' => 'Certificate issued.',
+				'message' => __( 'Certificate issued.', 'pressguard' ),
 			);
 		} catch ( \Throwable $e ) {
 			return array(
@@ -463,7 +489,7 @@ final class Ssl implements Module {
 			}
 		}
 		if ( ! $challenge ) {
-			throw new \RuntimeException( 'No ' . $want . ' challenge offered.' );
+			throw new \RuntimeException( sprintf( /* translators: %s: ACME challenge type. */ __( 'No %s challenge offered.', 'pressguard' ), $want ) );
 		}
 
 		$token  = $challenge['token'];
@@ -475,7 +501,7 @@ final class Ssl implements Module {
 			$token_val = $acme->dns_txt_value( $token );
 			$cf_token  = Crypto::decrypt( (string) $this->plugin->config()->get( 'ssl.cloudflare_token', '' ) );
 			if ( '' === $cf_token ) {
-				throw new \RuntimeException( 'DNS-01 requires a Cloudflare API token.' );
+				throw new \RuntimeException( __( 'DNS-01 requires a Cloudflare API token.', 'pressguard' ) );
 			}
 			$cf           = new CloudflareDns( $cf_token );
 			$rec          = $cf->add_txt( '_acme-challenge.' . ltrim( $domain, '*.' ), $token_val );
@@ -536,11 +562,95 @@ final class Ssl implements Module {
 		if ( $expires <= 0 || ( $expires - time() ) > 30 * DAY_IN_SECONDS ) {
 			return;
 		}
-		$this->issue(
-			(array) $config->get( 'ssl.acme.domains', array() ),
-			(string) $config->get( 'ssl.acme.email', '' ),
-			(string) $config->get( 'ssl.acme.method', 'http-01' ),
-			(bool) $config->get( 'ssl.acme.staging', false )
+		$profile = $this->renewal_profile();
+		if ( $this->uses_manual_dns( $profile ) ) {
+			$status = (array) get_option( self::RENEWAL_OPTION, array() );
+			if ( 'manual' !== ( $status['state'] ?? '' ) || ( $status['expires'] ?? 0 ) !== $expires ) {
+				$this->record_renewal( 'manual' );
+			}
+			return;
+		}
+		$result = $this->issue(
+			(array) $profile['domains'],
+			(string) $profile['email'],
+			(string) $profile['method'],
+			(bool) $profile['staging']
+		);
+		$this->record_renewal( $result['ok'] ? 'issued' : 'failed', $result['ok'] ? '' : $result['message'] );
+	}
+
+	/**
+	 * Whether renewal requires the administrator to publish TXT records.
+	 *
+	 * @param array|null $profile Renewal profile, if already loaded.
+	 * @return bool
+	 */
+	private function uses_manual_dns( $profile = null ) {
+		$profile = $profile ?? $this->renewal_profile();
+		return 'dns-01' === $profile['method'] && 'manual' === $profile['provider'];
+	}
+
+	/**
+	 * Read the successful certificate's settings, falling back for older installs.
+	 *
+	 * @return array Renewal profile.
+	 */
+	private function renewal_profile() {
+		$config = $this->plugin->config();
+		return (array) $config->get( 'ssl.cert.renewal', array() ) + array(
+			'domains'  => $config->get( 'ssl.acme.domains', array() ),
+			'email'    => $config->get( 'ssl.acme.email', '' ),
+			'method'   => $config->get( 'ssl.acme.method', 'http-01' ),
+			'provider' => $config->get( 'ssl.acme.dns_provider', 'manual' ),
+			'staging'  => $config->get( 'ssl.acme.staging', false ),
+		);
+	}
+
+	/**
+	 * Save renewal settings only after successful issuance.
+	 *
+	 * @param string[] $domains Certificate domains.
+	 * @param string   $email   ACME email.
+	 * @param string   $method  Challenge method.
+	 * @param string   $provider DNS provider.
+	 * @param bool     $staging Use the staging directory.
+	 */
+	private function save_renewal_profile( array $domains, $email, $method, $provider, $staging ) {
+		$this->plugin->config()->set( 'ssl.cert.renewal', compact( 'domains', 'email', 'method', 'provider', 'staging' ) );
+	}
+
+	/**
+	 * Store the latest issuance or renewal outcome for the SSL screen.
+	 *
+	 * @param string $state  Outcome identifier.
+	 * @param string $detail Optional diagnostic message.
+	 */
+	private function record_renewal( $state, $detail = '' ) {
+		update_option(
+			self::RENEWAL_OPTION,
+			array(
+				'state'   => $state,
+				'detail'  => $detail,
+				'time'    => time(),
+				'expires' => (int) $this->plugin->config()->get( 'ssl.cert.expires', 0 ),
+			),
+			false
+		);
+	}
+
+	/**
+	 * Remind administrators before a manual DNS certificate expires.
+	 */
+	public function manual_renewal_notice() {
+		$expires = (int) $this->plugin->config()->get( 'ssl.cert.expires', 0 );
+		if ( ! current_user_can( 'manage_options' ) || ! $this->uses_manual_dns() || $expires <= 0 || $expires - time() > 30 * DAY_IN_SECONDS ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+			esc_html__( 'PressGuard: Your certificate needs manual DNS renewal. Request a new certificate and publish the new TXT records.', 'pressguard' ),
+			esc_url( admin_url( 'admin.php?page=' . self::ADMIN_SLUG ) ),
+			esc_html__( 'Open SSL settings', 'pressguard' )
 		);
 	}
 
@@ -556,7 +666,13 @@ final class Ssl implements Module {
 		$expires = (int) $config->get( 'ssl.cert.expires', 0 );
 		$post    = admin_url( 'admin-post.php' );
 
-		$notice = isset( $_GET['notice'] ) ? sanitize_text_field( wp_unslash( $_GET['notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$notice         = isset( $_GET['notice'] ) ? sanitize_text_field( wp_unslash( $_GET['notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$renewal        = (array) get_option( self::RENEWAL_OPTION, array() );
+		$renewal_labels = array(
+			'issued' => __( 'Certificate issued successfully.', 'pressguard' ),
+			'failed' => __( 'Automatic renewal failed.', 'pressguard' ),
+			'manual' => __( 'Manual DNS renewal is due.', 'pressguard' ),
+		);
 		?>
 		<div class="wrap pressguard-wrap">
 			<h1><?php esc_html_e( 'SSL / HTTPS', 'pressguard' ); ?></h1>
@@ -620,6 +736,18 @@ final class Ssl implements Module {
 					</div>
 				<?php endif; ?>
 			</div>
+			<?php if ( $this->uses_manual_dns() ) : ?>
+				<p><?php esc_html_e( 'Manual DNS-01 does not renew automatically. Each renewal requires publishing new TXT records.', 'pressguard' ); ?></p>
+			<?php endif; ?>
+			<?php if ( isset( $renewal_labels[ $renewal['state'] ?? '' ] ) && ! empty( $renewal['time'] ) ) : ?>
+				<p><strong><?php esc_html_e( 'Latest certificate status:', 'pressguard' ); ?></strong>
+					<?php echo esc_html( $renewal_labels[ $renewal['state'] ] ); ?>
+					(<?php echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $renewal['time'] ) ); ?>)
+				</p>
+				<?php if ( ! empty( $renewal['detail'] ) ) : ?>
+					<p class="description"><?php echo esc_html( $renewal['detail'] ); ?></p>
+				<?php endif; ?>
+			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'HTTPS enforcement', 'pressguard' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( $post ); ?>">
@@ -646,7 +774,7 @@ final class Ssl implements Module {
 					<tr><th><?php esc_html_e( 'Method', 'pressguard' ); ?></th><td>
 						<select name="method">
 							<option value="http-01" <?php selected( (string) $config->get( 'ssl.acme.method', 'http-01' ), 'http-01' ); ?>>HTTP-01</option>
-							<option value="dns-01" <?php selected( (string) $config->get( 'ssl.acme.method', 'http-01' ), 'dns-01' ); ?>>DNS-01 (wildcard / any CDN)</option>
+							<option value="dns-01" <?php selected( (string) $config->get( 'ssl.acme.method', 'http-01' ), 'dns-01' ); ?>><?php esc_html_e( 'DNS-01 (wildcard / any CDN)', 'pressguard' ); ?></option>
 						</select>
 						<span class="description"><?php esc_html_e( 'HTTP-01 for a normal domain; DNS-01 for wildcards or behind a CDN.', 'pressguard' ); ?></span>
 					</td></tr>

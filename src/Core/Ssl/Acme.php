@@ -150,7 +150,7 @@ final class Acme {
 			$res             = $this->http_get( $this->directory_url );
 			$this->directory = json_decode( $res['body'], true );
 			if ( ! is_array( $this->directory ) ) {
-				throw new \RuntimeException( 'Invalid ACME directory response.' );
+				throw new \RuntimeException( __( 'Invalid ACME directory response.', 'pressguard' ) );
 			}
 		}
 		return $this->directory;
@@ -163,7 +163,7 @@ final class Acme {
 		$dir = $this->directory();
 		$res = wp_remote_head( $dir['newNonce'], array( 'timeout' => 20 ) );
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( 'Failed to get ACME nonce.' );
+			throw new \RuntimeException( __( 'Failed to get ACME nonce.', 'pressguard' ) );
 		}
 		$this->nonce = wp_remote_retrieve_header( $res, 'replay-nonce' );
 	}
@@ -171,11 +171,11 @@ final class Acme {
 	/**
 	 * Sign and send a JWS request.
 	 *
-	 * @param string            $url     Target URL.
-	 * @param array|string|null $payload Payload (array to JSON; '' for POST-as-GET; null = {}).
+	 * @param string       $url     Target URL.
+	 * @param array|string $payload Payload (array to JSON; '' for POST-as-GET).
 	 * @return array{status:int,headers:array,body:string,location:string}
 	 */
-	private function signed_request( $url, $payload = null ) {
+	private function signed_request( $url, $payload ) {
 		if ( '' === $this->nonce ) {
 			$this->refresh_nonce();
 		}
@@ -192,11 +192,7 @@ final class Acme {
 		}
 
 		$protected64 = self::b64( wp_json_encode( $protected ) );
-		if ( '' === $payload || ( is_array( $payload ) && empty( $payload ) && null !== $payload ) ) {
-			$payload64 = '';
-		} else {
-			$payload64 = self::b64( is_array( $payload ) ? wp_json_encode( $payload ) : (string) $payload );
-		}
+		$payload64   = self::b64( is_array( $payload ) ? wp_json_encode( (object) $payload ) : $payload );
 
 		$signature = '';
 		openssl_sign( $protected64 . '.' . $payload64, $signature, openssl_pkey_get_private( $this->account_key ), 'SHA256' );
@@ -218,7 +214,7 @@ final class Acme {
 			)
 		);
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( 'ACME request failed: ' . $res->get_error_message() );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'ACME request failed: %s', 'pressguard' ), $res->get_error_message() ) );
 		}
 
 		// Every ACME response carries the next nonce.
@@ -241,7 +237,7 @@ final class Acme {
 	private function http_get( $url ) {
 		$res = wp_remote_get( $url, array( 'timeout' => 20 ) );
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( 'ACME GET failed: ' . $res->get_error_message() );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'ACME GET failed: %s', 'pressguard' ), $res->get_error_message() ) );
 		}
 		return array(
 			'status' => (int) wp_remote_retrieve_response_code( $res ),
@@ -264,7 +260,7 @@ final class Acme {
 			)
 		);
 		if ( $res['status'] >= 400 ) {
-			throw new \RuntimeException( 'ACME account registration failed: ' . $res['body'] );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'ACME account registration failed: %s', 'pressguard' ), $res['body'] ) );
 		}
 		$this->kid = $res['location'];
 	}
@@ -286,7 +282,7 @@ final class Acme {
 		}
 		$res = $this->signed_request( $dir['newOrder'], array( 'identifiers' => $identifiers ) );
 		if ( $res['status'] >= 400 ) {
-			throw new \RuntimeException( 'ACME new order failed: ' . $res['body'] );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'ACME new order failed: %s', 'pressguard' ), $res['body'] ) );
 		}
 		return array(
 			'order'     => json_decode( $res['body'], true ),
@@ -363,7 +359,7 @@ final class Acme {
 		@unlink( $conf ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink
 
 		if ( ! $csr ) {
-			throw new \RuntimeException( 'Failed to generate CSR.' );
+			throw new \RuntimeException( __( 'Failed to generate CSR.', 'pressguard' ) );
 		}
 
 		openssl_csr_export( $csr, $csr_pem );
@@ -384,7 +380,7 @@ final class Acme {
 		$der = self::make_csr( $domains, $cert_key );
 		$res = $this->signed_request( $order['finalize'], array( 'csr' => self::b64( $der ) ) );
 		if ( $res['status'] >= 400 ) {
-			throw new \RuntimeException( 'ACME finalize failed: ' . $res['body'] );
+			throw new \RuntimeException( sprintf( /* translators: %s: error details. */ __( 'ACME finalize failed: %s', 'pressguard' ), $res['body'] ) );
 		}
 
 		$order_url = $res['location'];
@@ -397,12 +393,12 @@ final class Acme {
 				break;
 			}
 			if ( 'invalid' === ( $obj['status'] ?? '' ) ) {
-				throw new \RuntimeException( 'ACME order became invalid.' );
+				throw new \RuntimeException( __( 'ACME order became invalid.', 'pressguard' ) );
 			}
 			sleep( 2 );
 		}
 		if ( '' === $cert_url ) {
-			throw new \RuntimeException( 'Certificate was not issued in time.' );
+			throw new \RuntimeException( __( 'Certificate was not issued in time.', 'pressguard' ) );
 		}
 
 		$cert = $this->signed_request( $cert_url, '' );

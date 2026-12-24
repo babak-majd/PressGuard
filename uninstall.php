@@ -22,6 +22,7 @@ if ( $delete ) {
 	delete_option( \PressGuard\Support\Config::OPTION );
 	delete_option( 'pressguard_wizard_done' );
 	delete_option( 'pressguard_wizard_pending' );
+	delete_option( \PressGuard\Core\Ssl\Ssl::RENEWAL_OPTION );
 
 	wp_clear_scheduled_hook( \PressGuard\Support\Installer::CRON_PURGE );
 }

@@ -299,7 +299,7 @@ final class Access implements Module {
 		$all  = $this->all_caps();
 		?>
 		<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::ADMIN_SLUG ) ); ?>">&larr; <?php esc_html_e( 'Back to roles', 'pressguard' ); ?></a></p>
-		<h2><?php echo esc_html( sprintf( __( 'Capabilities — %s', 'pressguard' ), $slug ) ); ?></h2>
+		<h2><?php echo esc_html( sprintf( /* translators: %s: role slug. */ __( 'Capabilities — %s', 'pressguard' ), $slug ) ); ?></h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="pressguard_access" />
 			<input type="hidden" name="do" value="update_caps" />

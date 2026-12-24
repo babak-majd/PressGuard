@@ -227,7 +227,7 @@ final class Expert {
 			<?php $custom = (array) $c->get( 'firewall.custom_rules', array() ); ?>
 			<?php if ( ! empty( $custom ) ) : ?>
 				<h3><?php esc_html_e( 'Your custom rules', 'pressguard' ); ?></h3>
-				<table class="widefat striped"><thead><tr><th>ID</th><th><?php esc_html_e( 'Pattern', 'pressguard' ); ?></th><th><?php esc_html_e( 'Score', 'pressguard' ); ?></th><th></th></tr></thead><tbody>
+				<table class="widefat striped"><thead><tr><th><?php esc_html_e( 'ID', 'pressguard' ); ?></th><th><?php esc_html_e( 'Pattern', 'pressguard' ); ?></th><th><?php esc_html_e( 'Score', 'pressguard' ); ?></th><th></th></tr></thead><tbody>
 				<?php foreach ( $custom as $r ) : ?>
 					<tr>
 						<td><code><?php echo esc_html( $r['id'] ?? '' ); ?></code></td>

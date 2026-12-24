@@ -192,9 +192,11 @@ final class Scanner implements Module {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'pressguard_scan' ),
 				'i18n'    => array(
-					'scanning' => __( 'Scanning…', 'pressguard' ),
-					'done'     => __( 'Scan complete.', 'pressguard' ),
-					'ofFiles'  => __( '%1$d / %2$d files', 'pressguard' ),
+					'scanning'  => __( 'Scanning…', 'pressguard' ),
+					'done'      => __( 'Scan complete.', 'pressguard' ),
+					/* translators: 1: number of scanned files, 2: total number of files. */
+					'ofFiles'   => __( '%1$d / %2$d files', 'pressguard' ),
+					'lockError' => __( 'The scan could not obtain a database lock. Try again later.', 'pressguard' ),
 				),
 			)
 		);
@@ -207,8 +209,7 @@ final class Scanner implements Module {
 	 */
 	public function ajax_start() {
 		$this->verify_ajax();
-		$this->start();
-		wp_send_json_success( $this->public_state() );
+		wp_send_json_success( $this->public_state( $this->start() ) );
 	}
 
 	/**
@@ -216,8 +217,7 @@ final class Scanner implements Module {
 	 */
 	public function ajax_step() {
 		$this->verify_ajax();
-		$this->step( self::AJAX_BUDGET );
-		wp_send_json_success( $this->public_state() );
+		wp_send_json_success( $this->public_state( $this->step( self::AJAX_BUDGET ) ) );
 	}
 
 	/**
@@ -244,17 +244,8 @@ final class Scanner implements Module {
 	 * Cron tick: advance the scan, then reschedule itself until done.
 	 */
 	public function cron_step() {
-		$state = $this->get_state();
-		if ( 'running' !== ( $state['status'] ?? 'idle' ) ) {
-			return;
-		}
-
-		$deadline = time() + self::CRON_BUDGET;
-		do {
-			$state = $this->step( 5 );
-		} while ( 'running' === ( $state['status'] ?? 'idle' ) && time() < $deadline );
-
-		if ( 'running' === ( $state['status'] ?? 'idle' ) ) {
+		$state = $this->step( self::CRON_BUDGET );
+		if ( ( $state['busy'] ?? false ) || in_array( $state['status'] ?? 'idle', array( 'running', 'lock_error' ), true ) ) {
 			wp_schedule_single_event( time() + 20, self::CRON_HOOK );
 		}
 	}
@@ -267,25 +258,71 @@ final class Scanner implements Module {
 	 * @return array State.
 	 */
 	public function start() {
+		return $this->with_scan_lock(
+			function ( $state ) {
+				return 'running' === ( $state['status'] ?? 'idle' ) ? $state : $this->start_scan();
+			}
+		);
+	}
+
+	/**
+	 * Run a scan mutation exclusively across AJAX and cron workers for this site.
+	 * The database releases its named lock if the connection closes unexpectedly.
+	 *
+	 * @param callable $operation Operation receiving the current scan state.
+	 * @return array Scan state.
+	 */
+	private function with_scan_lock( callable $operation ) {
+		global $wpdb;
+		$name   = 'pressguard_scan_' . md5( $wpdb->dbname . ':' . $wpdb->options );
+		$locked = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $name ) );
+		if ( '0' === $locked ) {
+			return array( 'busy' => true ) + $this->get_state();
+		}
+		if ( '1' !== $locked ) {
+			return array( 'status' => 'lock_error' );
+		}
+		try {
+			// Another request may have primed the options cache before taking the lock.
+			wp_cache_delete( self::STATE_OPTION, 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
+			return $operation( $this->get_state() );
+		} finally {
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
+		}
+	}
+
+	/**
+	 * Initialize the scan under the shared lock.
+	 *
+	 * @return array Scan state.
+	 */
+	private function start_scan() {
 		$paths = $this->paths();
 
 		// Truncate the findings file and record core-integrity findings first.
-		$this->reset_findings();
-		$core = $this->core_integrity();
-		foreach ( $core as $finding ) {
-			$this->append_finding( $finding );
+		$core     = $this->core_integrity();
+		$findings = '';
+		foreach ( $core ?? array() as $finding ) {
+			$findings .= wp_json_encode( $finding ) . "\n";
 		}
 
 		// Build the queue file (one path per line).
-		$queue = $this->enumerate_files();
-		@file_put_contents( $paths['queue'], implode( "\n", $queue ) ); // phpcs:ignore
+		$queue  = $this->enumerate_files();
+		$queued = implode( "\n", $queue );
+		if ( strlen( $queued ) !== @file_put_contents( $paths['queue'], $queued ) || strlen( $findings ) !== @file_put_contents( $paths['findings'], $findings ) ) { // phpcs:ignore
+			$state = array( 'status' => 'error' );
+			$this->save_state( $state );
+			return $state;
+		}
 
 		$state = array(
 			'status'         => empty( $queue ) ? 'done' : 'running',
 			'offset'         => 0,
 			'total'          => count( $queue ),
 			'scanned'        => 0,
-			'findings_count' => count( $core ),
+			'findings_count' => count( $core ?? array() ),
+			'core_integrity' => null === $core ? 'unavailable' : 'checked',
 			'started'        => time(),
 			'updated'        => time(),
 			'duration'       => 0,
@@ -310,13 +347,32 @@ final class Scanner implements Module {
 	 * @return array State.
 	 */
 	public function step( $budget ) {
-		$state = $this->get_state();
+		return $this->with_scan_lock(
+			function ( $state ) use ( $budget ) {
+				return $this->step_scan( $state, $budget );
+			}
+		);
+	}
+
+	/**
+	 * Advance one chunk while holding the shared scan lock.
+	 *
+	 * @param array $state  Current scan state.
+	 * @param int   $budget Seconds.
+	 * @return array Scan state.
+	 */
+	private function step_scan( array $state, $budget ) {
 		if ( 'running' !== ( $state['status'] ?? 'idle' ) ) {
 			return $state;
 		}
 
 		$paths = $this->paths();
-		$lines = is_readable( $paths['queue'] ) ? file( $paths['queue'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) : array();
+		$lines = @file( $paths['queue'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ); // phpcs:ignore
+		if ( false === $lines ) {
+			$state['status'] = 'error';
+			$this->save_state( $state );
+			return $state;
+		}
 		$total = count( $lines );
 
 		$deadline = time() + max( 2, (int) $budget );
@@ -328,7 +384,11 @@ final class Scanner implements Module {
 
 			$findings = $this->scan_file( $file );
 			foreach ( $findings as $finding ) {
-				$this->append_finding( $finding );
+				if ( ! $this->append_finding( $finding ) ) {
+					$state['status'] = 'error';
+					$this->save_state( $state );
+					return $state;
+				}
 				++$state['findings_count'];
 			}
 			++$state['scanned'];
@@ -341,10 +401,12 @@ final class Scanner implements Module {
 		if ( $offset >= $total ) {
 			$state['status']   = 'done';
 			$state['duration'] = time() - (int) $state['started'];
-			$this->finish( $state );
 		}
 
 		$this->save_state( $state );
+		if ( 'done' === $state['status'] ) {
+			$this->finish( $state );
+		}
 		return $state;
 	}
 
@@ -458,7 +520,7 @@ final class Scanner implements Module {
 	/**
 	 * Verify core files against api.wordpress.org checksums.
 	 *
-	 * @return array[]
+	 * @return array[]|null Findings, or null when verification was unavailable.
 	 */
 	private function core_integrity() {
 		$findings = array();
@@ -471,12 +533,12 @@ final class Scanner implements Module {
 		);
 
 		$response = wp_remote_get( $url, array( 'timeout' => 15 ) );
-		if ( is_wp_error( $response ) ) {
-			return $findings;
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return null;
 		}
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( empty( $body['checksums'] ) || ! is_array( $body['checksums'] ) ) {
-			return $findings;
+			return null;
 		}
 
 		foreach ( $body['checksums'] as $file => $md5 ) {
@@ -523,21 +585,15 @@ final class Scanner implements Module {
 	}
 
 	/**
-	 * Truncate the findings file.
-	 */
-	private function reset_findings() {
-		$paths = $this->paths();
-		@file_put_contents( $paths['findings'], '' ); // phpcs:ignore
-	}
-
-	/**
 	 * Append one finding as a JSON line.
 	 *
 	 * @param array $finding Finding.
+	 * @return bool Whether the entry was written.
 	 */
 	private function append_finding( array $finding ) {
 		$paths = $this->paths();
-		@file_put_contents( $paths['findings'], wp_json_encode( $finding ) . "\n", FILE_APPEND | LOCK_EX ); // phpcs:ignore
+		$line  = wp_json_encode( $finding );
+		return false !== $line && strlen( $line ) + 1 === @file_put_contents( $paths['findings'], $line . "\n", FILE_APPEND | LOCK_EX ); // phpcs:ignore
 	}
 
 	/**
@@ -587,10 +643,11 @@ final class Scanner implements Module {
 	/**
 	 * State plus a progress percentage for the UI.
 	 *
+	 * @param array|null $state State returned by the current operation, if any.
 	 * @return array
 	 */
-	private function public_state() {
-		$state            = $this->get_state();
+	private function public_state( $state = null ) {
+		$state            = $state ?? $this->get_state();
 		$total            = max( 1, (int) ( $state['total'] ?? 1 ) );
 		$percent          = min( 100, (int) round( ( (int) ( $state['offset'] ?? 0 ) / $total ) * 100 ) );
 		$state['percent'] = empty( $state ) ? 0 : $percent;
@@ -640,9 +697,15 @@ final class Scanner implements Module {
 			return;
 		}
 
-		$state    = $this->public_state();
-		$findings = $this->read_findings();
-		$running  = ( 'running' === ( $state['status'] ?? 'idle' ) );
+		$state       = $this->public_state();
+		$findings    = $this->read_findings();
+		$running     = ( 'running' === ( $state['status'] ?? 'idle' ) );
+		$type_labels = array(
+			'malware'       => __( 'Malware', 'pressguard' ),
+			'htaccess'      => '.htaccess',
+			'core_missing'  => __( 'Missing core file', 'pressguard' ),
+			'core_modified' => __( 'Modified core file', 'pressguard' ),
+		);
 
 		// Summary counts by type.
 		$by_type = array();
@@ -684,7 +747,7 @@ final class Scanner implements Module {
 				<p>
 					<?php foreach ( $by_type as $type => $count ) : ?>
 						<span class="pressguard-badge" style="display:inline-block;margin:2px;padding:2px 8px;background:#e5e5e5;border-radius:10px;">
-							<?php echo esc_html( $type ); ?>: <strong><?php echo (int) $count; ?></strong>
+							<?php echo esc_html( $type_labels[ $type ] ?? $type ); ?>: <strong><?php echo (int) $count; ?></strong>
 						</span>
 					<?php endforeach; ?>
 				</p>
@@ -692,9 +755,13 @@ final class Scanner implements Module {
 
 			<?php
 			if ( isset( $_GET['remediated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$st = sanitize_key( wp_unslash( $_GET['remediated'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$ok = in_array( $st, array( 'deleted', 'quarantined' ), true );
-				echo '<div class="notice notice-' . ( $ok ? 'success' : 'warning' ) . ' is-dismissible"><p>' . esc_html( ucfirst( $st ) ) . '</p></div>';
+				$st       = sanitize_key( wp_unslash( $_GET['remediated'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$messages = array(
+					'deleted'     => __( 'File deleted.', 'pressguard' ),
+					'quarantined' => __( 'File moved to quarantine.', 'pressguard' ),
+				);
+				$ok       = isset( $messages[ $st ] );
+				echo '<div class="notice notice-' . ( $ok ? 'success' : 'warning' ) . ' is-dismissible"><p>' . esc_html( $messages[ $st ] ?? __( 'No file change was made.', 'pressguard' ) ) . '</p></div>';
 			endif;
 
 			$has_core = false;
@@ -706,6 +773,11 @@ final class Scanner implements Module {
 			}
 			?>
 			<h2><?php esc_html_e( 'Scan report', 'pressguard' ); ?></h2>
+			<?php if ( 'error' === $state['status'] ) : ?>
+				<div class="notice notice-error inline"><p><?php esc_html_e( 'The scan stopped because its queue or report could not be read or written. Check that the uploads directory is writable, then start a new scan.', 'pressguard' ); ?></p></div>
+			<?php elseif ( 'unavailable' === ( $state['core_integrity'] ?? '' ) ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'WordPress core integrity was not verified because the official checksums could not be retrieved.', 'pressguard' ); ?></p></div>
+			<?php endif; ?>
 			<?php if ( $has_core ) : ?>
 				<div class="notice notice-warning inline"><p>
 					<?php esc_html_e( 'Modified core files detected. Reinstall WordPress core to restore the originals:', 'pressguard' ); ?>
@@ -713,7 +785,9 @@ final class Scanner implements Module {
 				</p></div>
 			<?php endif; ?>
 			<?php if ( empty( $findings ) ) : ?>
-				<div class="notice notice-success inline"><p><?php esc_html_e( 'No threats found.', 'pressguard' ); ?></p></div>
+				<?php if ( 'done' === $state['status'] ) : ?>
+					<div class="notice notice-info inline"><p><?php esc_html_e( 'No threats found in the checks that ran.', 'pressguard' ); ?></p></div>
+				<?php endif; ?>
 			<?php else : ?>
 				<table class="widefat striped">
 					<thead><tr>
@@ -728,7 +802,7 @@ final class Scanner implements Module {
 						<?php $file_type = ( 'malware' === ( $f['type'] ?? '' ) || 'htaccess' === ( $f['type'] ?? '' ) ); ?>
 						<tr>
 							<td><?php echo (int) ( $f['score'] ?? 0 ); ?></td>
-							<td><code><?php echo esc_html( $f['type'] ?? '' ); ?></code></td>
+							<td><code><?php echo esc_html( $type_labels[ $f['type'] ?? '' ] ?? ( $f['type'] ?? '' ) ); ?></code></td>
 							<td><?php echo esc_html( $f['file'] ?? '' ); ?></td>
 							<td><?php echo esc_html( $f['detail'] ?? '' ); ?></td>
 							<td>
@@ -742,7 +816,7 @@ final class Scanner implements Module {
 					</tbody>
 				</table>
 				<?php if ( count( $findings ) > 1000 ) : ?>
-					<p class="description"><?php echo esc_html( sprintf( __( 'Showing first 1000 of %d findings.', 'pressguard' ), count( $findings ) ) ); ?></p>
+					<p class="description"><?php echo esc_html( sprintf( /* translators: %d: total number of findings. */ __( 'Showing first 1000 of %d findings.', 'pressguard' ), count( $findings ) ) ); ?></p>
 				<?php endif; ?>
 			<?php endif; ?>
 		</div>
