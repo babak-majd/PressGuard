@@ -52,16 +52,19 @@ final class Logger {
 		$result = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			Db::events_table(),
 			array(
-				'created_at' => current_time( 'mysql' ),
-				'module'     => substr( $module, 0, 40 ),
-				'type'       => substr( $type, 0, 60 ),
-				'severity'   => $severity,
-				'user_id'    => $user_id,
-				'ip'         => substr( $ip, 0, 45 ),
-				'message'    => $message,
-				'context'    => $context,
+				'created_at'     => current_time( 'mysql' ),
+				'module'         => substr( $module, 0, 40 ),
+				'type'           => substr( $type, 0, 60 ),
+				'severity'       => $severity,
+				'user_id'        => $user_id,
+				'ip'             => substr( $ip, 0, 45 ),
+				'message'        => $message,
+				'context'        => $context,
+				'country_code'   => substr( (string) ( $args['country_code'] ?? '' ), 0, 2 ),
+				'crawler'        => substr( (string) ( $args['crawler'] ?? '' ), 0, 50 ),
+				'request_policy' => substr( (string) ( $args['request_policy'] ?? '' ), 0, 16 ),
 			),
-			array( '%s', '%s', '%s', '%d', '%d', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		if ( $result ) {

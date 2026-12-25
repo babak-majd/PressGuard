@@ -183,6 +183,7 @@ final class Admin implements Module {
 			</div>
 
 			<?php $this->render_security_summary(); ?>
+			<?php TrafficCharts::render( $config ); ?>
 
 			<?php if ( current_user_can( 'update_plugins' ) && $this->plugin->module( 'updater' ) instanceof Updater ) : ?>
 				<h2><?php esc_html_e( 'Plugin updates', 'pressguard' ); ?></h2>

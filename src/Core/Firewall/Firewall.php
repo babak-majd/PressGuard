@@ -9,6 +9,7 @@ namespace PressGuard\Core\Firewall;
 
 use PressGuard\Core\Anomaly\Anomaly;
 use PressGuard\Core\Anomaly\RiskEngine;
+use PressGuard\Core\Traffic\Crawlers;
 use PressGuard\Module;
 use PressGuard\Plugin;
 use PressGuard\Support\Guard;
@@ -130,6 +131,13 @@ final class Firewall implements Module {
 		 * @param bool $exempt Whether to skip firewall inspection.
 		 */
 		if ( apply_filters( 'pressguard_firewall_exempt_request', false ) ) {
+			return;
+		}
+
+		$blocked_crawlers = array_merge( Crawlers::tokens( (array) $config->get( Crawlers::BLOCKED, array() ) ), Crawlers::tokens( (array) $config->get( Crawlers::CUSTOM, array() ) ) );
+		$crawler          = Crawlers::match( $this->ua->current(), $blocked_crawlers );
+		if ( '' !== $crawler ) {
+			$this->block( $ip, array(), 0, 'crawler_policy', $crawler );
 			return;
 		}
 
@@ -373,16 +381,20 @@ final class Firewall implements Module {
 	 * @param string[] $matched Matched rule ids.
 	 * @param int      $score   Accumulated score.
 	 * @param string   $reason  Short reason code.
+	 * @param string   $crawler Explicitly blocked crawler, if any.
 	 */
-	private function block( $ip, array $matched, $score, $reason ) {
+	private function block( $ip, array $matched, $score, $reason, $crawler = '' ) {
+		$crawler_policy = 'crawler_policy' === $reason;
 		$this->plugin->logger()->log(
 			'firewall',
 			'blocked',
 			array(
-				'severity' => Logger::SEVERITY_CRITICAL,
-				'ip'       => $ip,
-				'message'  => sprintf( 'Blocked (%s), score %d.', $reason, $score ),
-				'context'  => array(
+				'severity'       => $crawler_policy ? Logger::SEVERITY_NOTICE : Logger::SEVERITY_CRITICAL,
+				'crawler'        => '' !== $crawler ? $crawler : Crawlers::identify( $this->ua->current(), $this->plugin->config() ),
+				'request_policy' => $crawler_policy ? 'crawler' : '',
+				'ip'             => $ip,
+				'message'        => sprintf( 'Blocked (%s), score %d.', $reason, $score ),
+				'context'        => array(
 					'rules' => $matched,
 					'uri'   => $this->request_uri(),
 				),

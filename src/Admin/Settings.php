@@ -7,6 +7,8 @@
 
 namespace PressGuard\Admin;
 
+use PressGuard\Core\Traffic\Crawlers;
+
 use PressGuard\Plugin;
 
 defined( 'ABSPATH' ) || exit;
@@ -86,6 +88,32 @@ final class Settings {
 						'key'     => 'delete_data_on_uninstall',
 						'type'    => 'checkbox',
 						'label'   => __( 'Delete all PressGuard data when the plugin is uninstalled', 'pressguard' ),
+						'default' => false,
+					),
+				),
+			),
+			'crawlers'  => array(
+				'label'  => __( 'AI Crawlers', 'pressguard' ),
+				'fields' => array(
+					array(
+						'key'     => Crawlers::BLOCKED,
+						'type'    => 'crawler_checkboxes',
+						'label'   => __( 'Block selected AI crawlers', 'pressguard' ),
+						'help'    => __( 'With the firewall on, selected User-Agent tokens receive HTTP 403 even in learning or detection mode. IP allowlists and firewall exemptions still apply.', 'pressguard' ),
+						'default' => array(),
+					),
+					array(
+						'key'     => Crawlers::CUSTOM,
+						'type'    => 'csv',
+						'label'   => __( 'Custom crawler tokens to track and block', 'pressguard' ),
+						'help'    => __( 'Enter comma-separated User-Agent names, such as ExampleBot. Letters, numbers, periods, underscores and hyphens are accepted; regular expressions are not.', 'pressguard' ),
+						'default' => array(),
+					),
+					array(
+						'key'     => 'traffic.record_country',
+						'type'    => 'checkbox',
+						'label'   => __( 'Record request countries for analytics', 'pressguard' ),
+						'help'    => __( 'Requires Live Traffic and a GeoIP source configured in PressGuard. Existing traffic without a recorded country appears as unknown.', 'pressguard' ),
 						'default' => false,
 					),
 				),
@@ -472,6 +500,15 @@ final class Settings {
 				$joined = is_array( $value ) ? implode( ', ', $value ) : (string) $value;
 				printf( '<input type="text" name="%s" value="%s" class="regular-text" />', $name, esc_attr( $joined ) );
 				break;
+			case 'crawler_checkboxes':
+				$selected = Crawlers::tokens( (array) $value );
+				echo '<fieldset><legend class="screen-reader-text">' . esc_html( $field['label'] ) . '</legend>';
+				foreach ( Crawlers::known() as $crawler ) {
+					$key = strtolower( $crawler );
+					printf( '<label class="pressguard-crawler-option"><input type="checkbox" name="%s[]" value="%s" %s /> %s</label>', $name, esc_attr( $key ), checked( in_array( $key, $selected, true ), true, false ), esc_html( $crawler ) );
+				}
+				echo '</fieldset>';
+				break;
 			case 'select':
 				echo '<select name="' . $name . '">';
 				foreach ( $field['options'] as $opt_val => $opt_label ) {
@@ -531,7 +568,10 @@ final class Settings {
 				case 'csv':
 					$raw   = isset( $data[ $key ] ) ? sanitize_text_field( $data[ $key ] ) : '';
 					$items = array_filter( array_map( 'trim', explode( ',', $raw ) ) );
-					$config->set( $key, array_values( $items ) );
+					$config->set( $key, Crawlers::CUSTOM === $key ? Crawlers::tokens( $items ) : array_values( $items ) );
+					break;
+				case 'crawler_checkboxes':
+					$config->set( $key, array_values( array_intersect( Crawlers::tokens( (array) ( $data[ $key ] ?? array() ) ), array_map( 'strtolower', Crawlers::known() ) ) ) );
 					break;
 			}
 		}

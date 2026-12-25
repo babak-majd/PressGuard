@@ -45,6 +45,31 @@
 	margin-top: 24px;
 }
 
+.pressguard-charts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+	gap: 16px;
+}
+
+.pressguard-chart {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 12px 16px;
+}
+
+.pressguard-chart h3 { margin-top: 0; }
+.pressguard-chart table { width: 100%; border-collapse: collapse; }
+.pressguard-chart th,
+.pressguard-chart td { border-bottom: 1px solid #f0f0f1; padding: 6px; vertical-align: top; text-align: start; }
+.pressguard-chart th { width: 28%; overflow-wrap: anywhere; }
+.pressguard-chart__point { display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 1fr); gap: 8px; align-items: center; }
+.pressguard-chart__bar { width: 100%; height: 10px; }
+.pressguard-chart__bar--0 { accent-color: #2271b1; }
+.pressguard-chart__bar--1 { accent-color: #b32d2e; }
+.pressguard-chart__bar--2 { accent-color: #7853a6; }
+.pressguard-crawler-option { display: inline-block; min-width: 170px; margin-block: 4px; }
+
 /*
  * Intentionally no prefers-color-scheme override: wp-admin does not follow the
  * browser's dark mode (it follows the user's admin color scheme), so matching

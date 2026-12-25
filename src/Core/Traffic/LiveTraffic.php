@@ -8,6 +8,8 @@
 namespace PressGuard\Core\Traffic;
 
 use PressGuard\Admin\EventsTable;
+use PressGuard\Core\Firewall\Geo;
+use PressGuard\Core\Firewall\UserAgent;
 use PressGuard\Module;
 use PressGuard\Plugin;
 use PressGuard\Support\Ip;
@@ -80,18 +82,26 @@ final class LiveTraffic implements Module {
 			return;
 		}
 
-		$type = is_404() ? 'visit_404' : 'visit';
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
-		$ua   = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) : '';
+		$type    = is_404() ? 'visit_404' : 'visit';
+		$uri     = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+		$config  = $this->plugin->config();
+		$ua      = ( new UserAgent( $config ) )->current();
+		$ip      = $this->ip->client_ip();
+		$country = '';
+		if ( '' !== $ip && $config->get( 'traffic.record_country', false ) ) {
+			$country = ( new Geo( $config ) )->country( $ip );
+		}
 
 		$this->plugin->logger()->log(
 			'traffic',
 			$type,
 			array(
-				'severity' => Logger::SEVERITY_DEBUG,
-				'ip'       => $this->ip->client_ip(),
-				'message'  => ( is_user_logged_in() ? '[auth] ' : '' ) . substr( $uri, 0, 255 ),
-				'context'  => array( 'ua' => substr( $ua, 0, 200 ) ),
+				'severity'     => Logger::SEVERITY_DEBUG,
+				'ip'           => $ip,
+				'country_code' => preg_match( '/^[A-Z]{2}$/D', $country ) ? $country : '',
+				'crawler'      => Crawlers::identify( $ua, $config ),
+				'message'      => ( is_user_logged_in() ? '[auth] ' : '' ) . substr( $uri, 0, 255 ),
+				'context'      => array( 'ua' => substr( $ua, 0, 200 ) ),
 			)
 		);
 	}

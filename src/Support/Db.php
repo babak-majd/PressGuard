@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Db {
 
-	const SCHEMA_VERSION = 1;
+	const SCHEMA_VERSION = 2;
 	const SCHEMA_OPTION  = 'pressguard_schema_version';
 
 	/**
@@ -56,6 +56,76 @@ final class Db {
 	}
 
 	/**
+	 * Aggregate recorded requests, detections and crawler policies for two seven-day periods.
+	 *
+	 * @param string $since Inclusive start in the site's local time.
+	 * @param string $until Exclusive end in the site's local time.
+	 * @return array|null Daily counts and ranked breakdowns, or null on a query error.
+	 */
+	public static function traffic_report( $since, $until ) {
+		global $wpdb;
+		$events = self::events_table();
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Internal table, bounded dashboard aggregates.
+		$daily = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT DATE(created_at) AS day,
+				COUNT(CASE WHEN module = 'traffic' THEN 1 END) AS visits,
+				COUNT(CASE WHEN module = 'firewall' AND type = 'blocked' AND request_policy <> 'crawler' THEN 1 END) AS blocked,
+				COUNT(CASE WHEN module = 'firewall' AND type = 'detected' THEN 1 END) AS detected,
+				COUNT(CASE WHEN request_policy = 'crawler' THEN 1 END) AS crawler_blocks
+				FROM {$events} WHERE created_at >= %s AND created_at < %s
+				AND (module = 'traffic' OR (module = 'firewall' AND type IN ('blocked', 'detected')))
+				GROUP BY DATE(created_at) ORDER BY day",
+				$since,
+				$until
+			),
+			ARRAY_A
+		);
+		if ( ! self::report_query_succeeded( $daily ) ) {
+			return null;
+		}
+		$breakdown_since = ( new \DateTimeImmutable( $until, wp_timezone() ) )->modify( '-7 days' )->format( 'Y-m-d H:i:s' );
+		$countries       = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT country_code AS label, COUNT(*) AS total FROM {$events}
+				WHERE created_at >= %s AND created_at < %s AND module = 'traffic'
+				GROUP BY country_code ORDER BY total DESC, label",
+				$breakdown_since,
+				$until
+			),
+			ARRAY_A
+		);
+		if ( ! self::report_query_succeeded( $countries ) ) {
+			return null;
+		}
+		$crawlers = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT crawler AS label, COUNT(*) AS total,
+				COUNT(CASE WHEN module = 'firewall' THEN 1 END) AS blocked
+				FROM {$events} WHERE created_at >= %s AND created_at < %s AND crawler <> ''
+				AND (module = 'traffic' OR (module = 'firewall' AND type = 'blocked'))
+				GROUP BY crawler ORDER BY total DESC, label",
+				$breakdown_since,
+				$until
+			),
+			ARRAY_A
+		);
+		// phpcs:enable
+		return self::report_query_succeeded( $crawlers ) ? compact( 'daily', 'countries', 'crawlers' ) : null;
+	}
+
+	/**
+	 * Distinguish a failed report query from an empty set of matching rows.
+	 *
+	 * @param mixed $rows Query result.
+	 * @return bool
+	 */
+	private static function report_query_succeeded( $rows ) {
+		global $wpdb;
+		return is_array( $rows ) && '' === $wpdb->last_error;
+	}
+
+	/**
 	 * Create or upgrade tables via dbDelta. Safe to call repeatedly.
 	 */
 	public static function migrate() {
@@ -76,6 +146,9 @@ final class Db {
 			ip VARCHAR(45) NOT NULL DEFAULT '',
 			message TEXT NULL,
 			context LONGTEXT NULL,
+			country_code CHAR(2) NOT NULL DEFAULT '',
+			crawler VARCHAR(50) NOT NULL DEFAULT '',
+			request_policy VARCHAR(16) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			KEY created_at (created_at),
 			KEY module_type (module, type),
